@@ -1,0 +1,44 @@
+{
+ "n": 1,
+ "room": "s0camx0kv6kf367107ha",
+ "B": {
+  "exitCode": 0,
+  "joined": true,
+  "bridge": "C:\\Users\\addo1\\Projects\\mediasfu-godot\\build\\windows\\data_MediaSfuGodot_windows_x86_64\\MediaSFUNativeBridge.dll",
+  "remoteVideo": "Rendering godothost at 1280x720 (swizzle Shader).",
+  "screenshotWithVideo": false,
+  "leftCleanly": true,
+  "quit": true,
+  "tiles": [
+   "Tile godothost: 200 frames shown at 1280x720, 19.2 fps; per frame 4.46 ms on the main thread (GPU upload), 7.19 ms on a worker (bridge copy + Image, swizzle 0.00), 0 decoded frames skipped."
+  ],
+  "audio": [
+   "Audio stats, audio 2a2a045c-f343-4eaa-9e39-9787f6a974c4: {kind=audio packetsReceived=0 packetsLost=0 totalAudioEnergy=0 totalSamplesReceived=0 concealedSamples=0}",
+   "Audio stats, audio 2a2a045c-f343-4eaa-9e39-9787f6a974c4: {kind=audio packetsReceived=0 packetsLost=0 totalAudioEnergy=0 totalSamplesReceived=0 concealedSamples=0}",
+   "Before leave, audio 2a2a045c-f343-4eaa-9e39-9787f6a974c4: {kind=audio packetsReceived=0 packetsLost=0 totalAudioEnergy=0 totalSamplesReceived=0 concealedSamples=0}"
+  ],
+  "selfView": [],
+  "errors": [
+   "ERROR_CONTENT. Session error description: Failed to apply the description for m= section with mid='1': Failed to setup RTCP mux..\r"
+  ]
+ },
+ "A": {
+  "exitCode": 0,
+  "joined": true,
+  "bridge": "C:\\Users\\addo1\\Projects\\mediasfu-godot\\build\\windows\\data_MediaSfuGodot_windows_x86_64\\MediaSFUNativeBridge.dll",
+  "remoteVideo": "Rendering godotguest at 1280x720 (swizzle Shader).",
+  "screenshotWithVideo": false,
+  "leftCleanly": true,
+  "quit": true,
+  "tiles": [],
+  "audio": [
+   "Audio stats, audio dd1811da-b811-4e6d-ab7c-d56c7015dfdb: {kind=audio packetsReceived=0 packetsLost=0 totalAudioEnergy=0 totalSamplesReceived=0 concealedSamples=0}",
+   "Audio stats, audio dd1811da-b811-4e6d-ab7c-d56c7015dfdb: {kind=audio packetsReceived=0 packetsLost=0 totalAudioEnergy=0 totalSamplesReceived=0 concealedSamples=0}"
+  ],
+  "selfView": [],
+  "errors": [
+   "ERROR_CONTENT. Session error description: Failed to apply the description for m= section with mid='1': Failed to setup RTCP mux..\r"
+  ]
+ }
+}
+rooms after the run: [{"roomName":"s0camx0kv6kf367107ha","gone":true,"status":400,"error":"Room does not exist. This room has ended."}]

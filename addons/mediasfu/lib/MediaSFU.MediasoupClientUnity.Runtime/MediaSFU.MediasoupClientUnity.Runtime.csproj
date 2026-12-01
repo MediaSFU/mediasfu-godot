@@ -1,0 +1,18 @@
+<!-- Mirrors Runtime/MediaSFU.MediasoupClientUnity.Runtime.asmdef of mediasfu-mediasoup-client-unity.
+     Keep it a separate assembly: inside namespace MediaSFU.Unity these files name contract types unqualified, and in
+     one assembly with the SDK those names would resolve to the SDK's own MediaSFU.Unity.* types (30+ errors). -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>MediaSFU.MediasoupClientUnity.Runtime</AssemblyName>
+    <!-- Set by an iOS build (static bridge linked into the app): DllImport then uses "__Internal". -->
+    <DefineConstants Condition="'$(MediaSfuStaticBridge)' == 'true'">$(DefineConstants);MEDIASFU_STATIC_BRIDGE</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MediaSfuUnityClientDir)\Runtime\**\*.cs" LinkBase="src" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+  <Target Name="MediaSfuCheckClientSources" BeforeTargets="CoreCompile">
+    <Error Condition="!Exists('$(MediaSfuUnityClientDir)\Runtime')"
+           Text="MediaSFU: mediasoup client sources not found at $(MediaSfuUnityClientDir). Set MediaSfuUnityClientDir (see lib/Directory.Build.props)." />
+  </Target>
+</Project>

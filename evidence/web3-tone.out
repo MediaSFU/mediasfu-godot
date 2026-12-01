@@ -1,0 +1,144 @@
+{
+ "room": "s0camx0lmp5d16169yf",
+ "rooms": [
+  {
+   "roomName": "s0camx0lmp5d16169yf",
+   "gone": true,
+   "status": 400,
+   "error": "Room does not exist. This room has ended."
+  }
+ ],
+ "godot": {
+  "joined": true,
+  "left": true,
+  "exit": 0,
+  "video": "Rendering webguest at 320x180 (swizzle Shader).",
+  "audio": [
+   "Audio stats, audio 5dc163a5-3589-4c9c-8af6-afefea29ba42: {kind=audio packetsReceived=1285 packetsLost=15 audioLevel=0.07995849482711265 totalAudioEnergy=0.1655561441852837 totalSamplesReceived=216800 concealedSamples=11859}",
+   "Audio stats, audio 5dc163a5-3589-4c9c-8af6-afefea29ba42: {kind=audio packetsReceived=1785 packetsLost=15 audioLevel=0.07995849482711265 totalAudioEnergy=0.2296176203533682 totalSamplesReceived=296960 concealedSamples=11905}",
+   "Before leave, audio 5dc163a5-3589-4c9c-8af6-afefea29ba42: {kind=audio packetsReceived=2283 packetsLost=15 audioLevel=0.07995849482711265 totalAudioEnergy=0.2932315612588013 totalSamplesReceived=376560 concealedSamples=12043}"
+  ],
+  "errors": [
+   "ERROR_CONTENT. Session error description: Failed to apply the description for m= section with mid='1': Failed to setup RTCP mux..\r"
+  ]
+ },
+ "speakers": {
+  "device": "LG FULL HD (NVIDIA High Definition Audio)",
+  "toneSeconds": 0,
+  "seconds": 20
+ },
+ "webFromGodot": [
+  {
+   "t": 25,
+   "energy": 0,
+   "packets": 595,
+   "rms": 0,
+   "videoFrames": 257,
+   "sentAudio": 618
+  },
+  {
+   "t": 28,
+   "energy": 1.1754008288433027e-7,
+   "packets": 731,
+   "rms": 0.0002285794319848355,
+   "videoFrames": 323,
+   "sentAudio": 769
+  },
+  {
+   "t": 31,
+   "energy": 0.0000029372074547135627,
+   "packets": 882,
+   "rms": 0.0004882881037759017,
+   "videoFrames": 390,
+   "sentAudio": 921
+  },
+  {
+   "t": 34,
+   "energy": 0.0000036596598437128964,
+   "packets": 1035,
+   "rms": 0.0004882881080959786,
+   "videoFrames": 458,
+   "sentAudio": 1073
+  },
+  {
+   "t": 37,
+   "energy": 0.000004379727901395401,
+   "packets": 1186,
+   "rms": 0.0004882881037759017,
+   "videoFrames": 526,
+   "sentAudio": 1223
+  },
+  {
+   "t": 40,
+   "energy": 0.000005099795959077905,
+   "packets": 1337,
+   "rms": 0.0004882881080959786,
+   "videoFrames": 592,
+   "sentAudio": 1374
+  },
+  {
+   "t": 46,
+   "energy": 0.000007129821230503079,
+   "packets": 1605,
+   "rms": 0,
+   "videoFrames": 710,
+   "sentAudio": 1642
+  },
+  {
+   "t": 49,
+   "energy": 0.000007129821230503079,
+   "packets": 1755,
+   "rms": 0,
+   "videoFrames": 777,
+   "sentAudio": 1793
+  },
+  {
+   "t": 52,
+   "energy": 0.000007129821230503079,
+   "packets": 1906,
+   "rms": 0,
+   "videoFrames": 843,
+   "sentAudio": 1943
+  },
+  {
+   "t": 55,
+   "energy": 0.000007601918831235317,
+   "packets": 2057,
+   "rms": 0.00048602034161868173,
+   "videoFrames": 909,
+   "sentAudio": 2094
+  },
+  {
+   "t": 58,
+   "energy": 0.000008319602557601236,
+   "packets": 2207,
+   "rms": 0.00048660513487479355,
+   "videoFrames": 976,
+   "sentAudio": 2245
+  },
+  {
+   "t": 61,
+   "energy": 0.000009039670615283996,
+   "packets": 2358,
+   "rms": 0.0004871664329207486,
+   "videoFrames": 1044,
+   "sentAudio": 2395
+  },
+  {
+   "t": 64,
+   "energy": 0.000009759738672966756,
+   "packets": 2509,
+   "rms": 0.0004843818073467311,
+   "videoFrames": 1111,
+   "sentAudio": 2547
+  },
+  {
+   "t": 67,
+   "energy": 0.000010479806730649516,
+   "packets": 2660,
+   "rms": 0.0004832408323561208,
+   "videoFrames": 1178,
+   "sentAudio": 2698
+  }
+ ]
+}

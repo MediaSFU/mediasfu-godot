@@ -1,0 +1,74 @@
+{
+ "room": "s0camx0mlr9785190mu",
+ "rooms": [
+  {
+   "roomName": "s0camx0mlr9785190mu",
+   "gone": true,
+   "status": 400,
+   "error": "Room does not exist. This room has ended."
+  }
+ ],
+ "godot": {
+  "joined": true,
+  "left": true,
+  "exit": 0,
+  "video": null,
+  "audio": [],
+  "errors": [
+   "ERROR_CONTENT. Session error description: Failed to apply the description for m= section with mid='1': Failed to setup RTCP mux..\r"
+  ]
+ },
+ "speakers": {
+  "error": "Godot never got the guest audio"
+ },
+ "webFromGodot": [
+  {
+   "t": 48,
+   "energy": 0,
+   "packets": 1547,
+   "rms": 0,
+   "videoFrames": 681,
+   "sentAudio": 0
+  },
+  {
+   "t": 51,
+   "energy": 0,
+   "packets": 1701,
+   "rms": 0,
+   "videoFrames": 748,
+   "sentAudio": 0
+  },
+  {
+   "t": 54,
+   "energy": 1.9074650534636134e-7,
+   "packets": 1854,
+   "rms": 0.0004882881080959786,
+   "videoFrames": 816,
+   "sentAudio": 0
+  },
+  {
+   "t": 57,
+   "energy": 9.108145630288714e-7,
+   "packets": 2005,
+   "rms": 0.0004882881146045823,
+   "videoFrames": 882,
+   "sentAudio": 0
+  },
+  {
+   "t": 60,
+   "energy": 0.0000016308826207113755,
+   "packets": 2155,
+   "rms": 0.0004882881080959786,
+   "videoFrames": 947,
+   "sentAudio": 0
+  },
+  {
+   "t": 63,
+   "energy": 0.00000234856634707705,
+   "packets": 2306,
+   "rms": 0.0004882881080959786,
+   "videoFrames": 1013,
+   "sentAudio": 0
+  }
+ ]
+}

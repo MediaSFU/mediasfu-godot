@@ -1,0 +1,43 @@
+{
+ "n": 1,
+ "room": "s0camx0j5u8c3642532",
+ "B": {
+  "exitCode": 0,
+  "joined": true,
+  "bridge": "C:\\Users\\addo1\\Projects\\mediasfu-godot\\addons\\mediasfu\\bin\\windows-x86_64\\MediaSFUNativeBridge.dll",
+  "remoteVideo": "Rendering godothost at 1280x720 (swizzle Shader).",
+  "screenshotWithVideo": true,
+  "leftCleanly": true,
+  "quit": true,
+  "tiles": [
+   "Tile godothost: 517 frames shown at 1280x720, 20.6 fps; per frame 6.51 ms (copy 0.95, swizzle 0.00, upload 5.56), 12 decoded frames skipped."
+  ],
+  "audio": [
+   "Audio stats, audio 68a9a44e-2c86-4615-b804-0d9f2845dc52: {kind=audio packetsReceived=0 packetsLost=0 totalAudioEnergy=0 totalSamplesReceived=0 concealedSamples=0}",
+   "Before leave, audio 68a9a44e-2c86-4615-b804-0d9f2845dc52: {kind=audio packetsReceived=0 packetsLost=0 totalAudioEnergy=0 totalSamplesReceived=0 concealedSamples=0}"
+  ],
+  "selfView": [],
+  "errors": [
+   "ERROR_CONTENT. Session error description: Failed to apply the description for m= section with mid='1': Failed to setup RTCP mux..\r"
+  ]
+ },
+ "A": {
+  "exitCode": 0,
+  "joined": true,
+  "bridge": "C:\\Users\\addo1\\Projects\\mediasfu-godot\\addons\\mediasfu\\bin\\windows-x86_64\\MediaSFUNativeBridge.dll",
+  "remoteVideo": "Rendering godotguest at 1280x720 (swizzle Shader).",
+  "screenshotWithVideo": true,
+  "leftCleanly": true,
+  "quit": true,
+  "tiles": [],
+  "audio": [
+   "Audio stats, audio fb76a70d-6cc5-41d4-9988-a5af5da101f9: {kind=audio packetsReceived=0 packetsLost=0 totalAudioEnergy=0 totalSamplesReceived=0 concealedSamples=0}",
+   "Audio stats, audio fb76a70d-6cc5-41d4-9988-a5af5da101f9: {kind=audio packetsReceived=0 packetsLost=0 totalAudioEnergy=0 totalSamplesReceived=0 concealedSamples=0}"
+  ],
+  "selfView": [],
+  "errors": [
+   "ERROR_CONTENT. Session error description: Failed to apply the description for m= section with mid='1': Failed to setup RTCP mux..\r"
+  ]
+ }
+}
+rooms after the run: [{"roomName":"s0camx0j5u8c3642532","gone":true,"status":400,"error":"Room does not exist. This room has ended."}]

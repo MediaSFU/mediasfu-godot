@@ -1,0 +1,5 @@
+output LG FULL HD (NVIDIA High Definition Audio)
+output Speakers (Realtek(R) Audio)  [default: console, multimedia]
+output LG FULL HD (NVIDIA High Definition Audio)  [default: communications]
+input  Microphone (Camo)  [default: communications]
+input  Microphone Array (Intelr Smart Sound Technology for Digital Microphones)  [default: console, multimedia]

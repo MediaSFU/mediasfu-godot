@@ -1,0 +1,3 @@
+output Speakers (Realtek(R) Audio)  [default: console, multimedia, communications]
+input  Microphone (Camo)  [default: communications]
+input  Microphone Array (Intelr Smart Sound Technology for Digital Microphones)  [default: console, multimedia]

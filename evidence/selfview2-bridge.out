@@ -1,0 +1,20 @@
+{
+ "selfView": [
+  "Self-view: the bridge's copy of the sent camera track.",
+  "Self-view: 397 frames of the sent camera track shown at 1280x720; per frame 1.14 ms on the main thread, 5.19 ms on a worker."
+ ],
+ "devices": "Devices: {\"videoInputs\":[{\"id\":\"\\\\\\\\?\\\\root#camera#0000#{65e8773d-8f56-11d0-a3b9-00a0c9223196}\\\\{32b66cd3-5a83-4878-b90d-7bdca94e066b}\",\"name\":\"Camo\",\"index\":0,\"selected\":true,\"isDefault\":true,\"isCommunicationsDefault\":null},{\"id\":\"\\\\\\\\?\\\\usb#vid_30c9&pid_0050&mi_00#6&1b292bba&0&0000#{65e8773d-8f56-11d0-a3b9-00a0c9223196}\\\\global\",\"name\":\"Integrated Camera\",\"index\":1,\"selected\":false,\"isDefault\":false,\"isCommunicationsDefault\":null},{\"id\":\"\\\\\\\\?\\\\swd#vcamdevapi#8e9dae087fea09f5a3348f8e12ceaa1fc0e92999ddda10deb166e0b5a44158c6#{65e8773d-8f56-11d0-a3b9-00a0c9223196}\\\\{fcebba03-9d13-4c13-9940-cc84fcd132d1}\",\"name\":\"Prince's S25 Ultra (Windows Virtual Camera)\",\"index\":2,\"selected\":false,\"isDefault\":false,\"isCommunicationsDefault\":null},{\"id\":\"OBS Virtual Camera\",\"name\":\"OBS Virtual Camera\",\"index\":3,\"selected\":false,\"isDefault\":false,\"isCommunicationsDefault\":null}],\"audioInputs\":[],\"audioOutputs\":[],\"selectedVideoInputId\":\"\\\\\\\\?\\\\root#camera#0000#{65e8773d-8f56-11d0-a3b9-00a0c9223196}\\\\{32b66cd3-5a83-4878-b90d-7bdca94e066b}\",\"selectedAudioInputId\":\"communications\",\"selectedAudioOutputId\":\"communications\",\"audioInputRunning\":false,\"audioOutputRunning\":false,\"videoUsesTestPattern\":true,\"audioUsesTestTone\":true}",
+ "joined": true,
+ "left": true,
+ "errors": [
+  "ERROR_CONTENT. Session error description: Failed to apply the description for m= section with mid='1': Failed to setup RTCP mux..\r"
+ ],
+ "rooms": [
+  {
+   "roomName": "s0camx0osj5f17151ge",
+   "gone": true,
+   "status": 400,
+   "error": "Room does not exist. This room has ended."
+  }
+ ]
+}

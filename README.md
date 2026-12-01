@@ -1,0 +1,219 @@
+# MediaSFU for Godot
+
+This is a Godot 4 (.NET) add-on for MediaSFU video and audio calls. It also includes a sample scene with these parts:
+
+- create or join a room;
+- one tile per remote participant;
+- buttons for the microphone and the camera;
+- a button to leave.
+
+The add-on runs the MediaSFU Unity SDK unchanged under Godot's .NET runtime. It also uses the SDK's native WebRTC bridge, `MediaSFUNativeBridge`.
+
+| | |
+|---|---|
+| Godot | 4.7 .NET (tested with 4.7.2 stable, mono build) |
+| .NET | 8 SDK |
+| Platforms | Windows x86_64 (tested). Other desktop platforms need their bridge library in `addons/mediasfu/bin/<platform>/`. |
+| Renderers | Compatibility (tested) and Forward+ |
+
+## What's in it
+
+```
+addons/mediasfu/
+  plugin.cfg, plugin.gd           editor plugin: warns if the project is not .NET or the bridge is missing
+  MediaSfu.Godot.targets          import this from your .csproj
+  MediaSfuRoom.cs                 the node: create, join, leave, mic, camera; SDK events as Godot signals
+  MediaSfuRemoteVideoTexture.cs   one remote video track as an ImageTexture
+  MediaSfuVideoRect.cs            TextureRect that shows a remote video texture with correct colours
+  MediaSfuSelfView.cs             fallback camera preview via Godot's CameraServer (where the bridge has no local frames)
+  MediaSfuGodotRuntime.cs         native library resolver, main-thread queue, log routing
+  mediasfu_bgra.gdshader          swaps red and blue on the GPU
+  bin/windows-x86_64/MediaSFUNativeBridge.dll
+  lib/                            build projects for the two SDK assemblies (sources come from the SDK repos)
+sample/                           Main.tscn: the sample call screen; UploadBench.tscn: video upload benchmark
+tools/                            scripted staging proofs (two Godot players, Godot + web guest, audio probe)
+```
+
+## Setup
+
+1. **Check out the SDK sources next to this repo.** By default the add-on looks for:
+   - `../Projecte/mediasfu-unity-sdk` (`MediaSFU.Unity.Runtime`)
+   - `../Projecte/mediasfu-mediasoup-client-unity` (`MediaSFU.MediasoupClientUnity.Runtime`)
+
+   To use other folders, set `MediaSfuUnitySdkDir` and `MediaSfuUnityClientDir` as MSBuild properties or environment variables. The build compiles each SDK's `Runtime/**/*.cs` into its own netstandard2.1 assembly, one per Unity asmdef. Nothing from Unity is needed.
+
+2. **Copy `addons/mediasfu/` into your project,** and add one line to your game's `.csproj`:
+
+   ```xml
+   <Import Project="addons/mediasfu/MediaSfu.Godot.targets" />
+   ```
+
+   The import references the SDK assemblies and keeps them out of your own assembly. It also copies the bridge DLL next to the build output.
+
+3. **Enable the plugin** in *Project → Project Settings → Plugins*.
+
+4. **Add a `MediaSfuRoom` node** and connect its signals. The node works from C# and from GDScript:
+
+   ```gdscript
+   @onready var room = $MediaSfuRoom
+
+   func _ready():
+       room.Joined.connect(func(name, me): print("in ", name))
+       room.RemoteVideoAdded.connect(_on_video)
+       room.Failed.connect(func(op, msg): push_error(op + ": " + msg))
+       room.JoinRoom("s1234567")   # or room.CreateRoom()
+
+   func _on_video(producer_id, who, texture):
+       var tile = MediaSfuVideoRect.new()   # sets the BGRA material for you
+       tile.texture = texture
+       $Grid.add_child(tile)
+   ```
+
+### Credentials
+
+`MediaSfuRoom.BaseUrl` should point at **your own backend.** The backend adds your MediaSFU API user name and key and forwards the call. Then the game ships no secret, and `ApiUserName` and `ApiKey` stay empty.
+
+Setting `ApiUserName` and `ApiKey` on the node is only for local tests: anything in an exported game can be read by its players.
+
+## The node
+
+**Signals**
+
+| Signal | When |
+|---|---|
+| `StatusChanged(status)` | the status text changes |
+| `Joined(room_name, display_name)` | the join completes |
+| `Left()` | the leave completes |
+| `Failed(operation, message)` | a call fails |
+| `ParticipantsChanged(display_names)` | someone joins or leaves |
+| `RemoteVideoAdded(producer_id, participant_name, texture)` | a remote video arrives. The texture stays the same object for the life of the track, so assign it once. |
+| `RemoteVideoStarted(producer_id, w, h)` | the first frame of a remote video arrives |
+| `RemoteVideoRenamed` | a remote video's participant name changes |
+| `RemoteVideoRemoved` | a remote video ends |
+| `RemoteAudioAdded` | a remote audio track arrives. Playout goes to the system output directly; you don't need a node for it. |
+| `RemoteAudioRemoved` | a remote audio track ends |
+| `MicrophoneChanged(on)` | the microphone turns on or off |
+| `CameraChanged(on)` | the camera turns on or off |
+| `LocalVideoAdded(texture)` | the picture the camera sends is available, for a self view (bridges with local frames; Windows) |
+| `LocalVideoRemoved()` | the camera stops sending |
+
+All signals fire on the main thread.
+
+**Methods**
+
+- `CreateRoom()`
+- `JoinRoom(name)`
+- `Leave()`
+- `SetMicrophone(on)`
+- `SetCamera(on)`
+- `GetRemoteStatsJson(producer_id)`
+- `GetDevicesJson()`: cameras, microphones and speakers, with the current choice
+- `SetMicrophoneDevice(name)`, `SetSpeakerDevice(name)`, `SetCameraDevice(name)`: switch now, live media included
+
+From C#, the same calls have awaitable forms: `CreateRoomAsync`, `JoinRoomAsync`, `LeaveAsync(endRoomForEveryone)`, `SetMicrophoneEnabledAsync` and `SetCameraEnabledAsync`. The SDK objects are available as `Client` and `MediaEngine`.
+
+**Properties**
+
+| Property | What it sets |
+|---|---|
+| `BaseUrl` | your backend |
+| `DisplayName` | your name in the room |
+| `StartWithMicrophone`, `StartWithCamera` | which devices are on at join |
+| `VideoSource` | `Camera` or `TestPattern` |
+| `AudioSource` | `Microphone` or `TestTone` |
+| `MicrophoneDevice`, `SpeakerDevice`, `CameraDevice` | the devices to use: an id from `GetDevicesJson()`, a name or part of one, or `default`. Empty: Windows' default communications microphone and speaker, and the first camera. |
+| `PreferredSendVideoCodec` | the send codec; empty means VP8 |
+| `Swizzle` | how red and blue are swapped (see below) |
+| `VerboseSdkLog` | print every SDK log line |
+| `CreateDurationMinutes`, `CreateCapacity` | the room `CreateRoom()` makes |
+
+## Video
+
+The bridge delivers remote video as top-down BGRA frames. Godot has no BGRA texture format, so red and blue must be swapped. `Swizzle` chooses where:
+
+- **`Shader`** (default) uploads the bytes unchanged and swaps on the GPU with `mediasfu_bgra.gdshader`. Show the texture with a `MediaSfuVideoRect`, or set `MediaSfuVideo.BgraMaterial` on your own CanvasItem.
+- **`Cpu`** swaps with SIMD (AVX2, or SSSE3/NEON through `Vector128`) before upload. The texture then has correct colours anywhere, such as in a 3D material.
+
+Copying each frame from the bridge into a Godot `Image` runs on a worker thread. The main thread only uploads the finished Image, one frame later. The worker uses three Images in turn, so the renderer never sees one change.
+
+Measured at 1280×720 on the test PC (Compatibility renderer, two players and a call running):
+
+| Step | Time per frame |
+|---|---|
+| Main thread (GPU upload) | 1.5 ms |
+| Worker (copy out of the bridge and into the Image) | about 8 ms |
+| Swizzle, scalar code | 2.3–3.2 ms |
+| Swizzle, SIMD | 0.5–0.7 ms |
+| `Image.SetData` | about 4 ms; the largest single cost, and the reason the copy runs on a worker |
+
+A RenderingDevice texture in B8G8R8A8 (Forward+) was no faster. `sample/UploadBench.tscn` measures all of these on your machine:
+
+```
+godot --path . res://sample/UploadBench.tscn
+```
+
+## Self view
+
+Where the bridge hands out its own camera frames (Windows), `LocalVideoAdded` gives a texture of exactly what the camera sends, filled like a remote video (same `Swizzle`, worker-thread copy). Show it with a `MediaSfuVideoRect`; set `FlipH` to mirror it. The sample does this. While the camera is paused the picture is black. At 1280×720 it costs 1.1 ms per frame on the main thread and about 5.5 ms on a worker.
+
+Elsewhere, `MediaSfuSelfView` shows a local camera through Godot's `CameraServer`. It is independent of what the bridge sends.
+
+- It picks a camera whose name contains `CameraName`, or the first camera if `CameraName` is empty.
+- It chooses the format closest to `PreferredWidth`.
+- `Mirror` flips the picture.
+
+Set `CameraName` to match the camera the bridge sends.
+
+**Windows:** Godot 4.7.2's `CameraServer` listed no cameras on the test PC, even after 10 seconds with three cameras installed. There, `MediaSfuSelfView` emits `FeedUnavailable` after `FeedTimeoutSeconds` (5 by default); use `LocalVideoAdded` instead.
+
+## Export
+
+1. Install the export templates for your Godot version. For 4.7.2 mono they go in `%APPDATA%\Godot\export_templates\4.7.2.stable.mono\`.
+2. Export with the `Windows Desktop` preset:
+
+   ```
+   godot --headless --path . --export-release "Windows Desktop" build/windows/MediaSfuGodotSample.exe
+   ```
+
+The bridge DLL ends up in `data_<assembly>_windows_x86_64/`, and the add-on's resolver finds it there. The sample logs the path it loaded at startup.
+
+Exported Godot .NET projects need a solution file. This repo has `MediaSfuGodot.sln`; your project needs its own.
+
+**iOS and other static-bridge platforms:** build the client assembly with `-p:MediaSfuStaticBridge=true`. This binds to `__Internal`, as Unity iOS does. It is untested in Godot.
+
+## The sample
+
+Run the sample from the editor, or from the command line:
+
+```
+godot --path . -- --mediasfu-base-url=http://127.0.0.1:18797 --mediasfu-create --mediasfu-name=me
+```
+
+| Flag | What it does |
+|---|---|
+| `--mediasfu-base-url=URL` | sets the backend |
+| `--mediasfu-room=NAME` | sets the room to join |
+| `--mediasfu-name=NAME` | sets your display name |
+| `--mediasfu-create`, `--mediasfu-join` | start the call on launch |
+| `--mediasfu-leave-after=S` | leave after S seconds |
+| `--mediasfu-quit-after-leave` | quit once left |
+| `--mediasfu-screenshot=PATH` | save a screenshot |
+| `--mediasfu-camera=off`, `--mediasfu-mic=off` | start with the device off |
+| `--mediasfu-video-source=test-pattern` | send a test pattern instead of the camera |
+| `--mediasfu-audio-source=test-tone` | send a test tone instead of the microphone |
+| `--mediasfu-mic-off-at=S`, `--mediasfu-mic-on-at=S` | mute and unmute at set times |
+| `--mediasfu-stats-every=S` | log stats every S seconds |
+| `--mediasfu-self-view=off\|NAME` | turn off the self view, or pick its CameraServer camera |
+| `--mediasfu-mic-device=NAME`, `--mediasfu-speaker-device=NAME`, `--mediasfu-camera-device=NAME` | choose the devices; the log lists them after the join |
+| `--mediasfu-swizzle=cpu` | swap red and blue on the CPU |
+| `--mediasfu-send-codec=VP9` | choose the send codec |
+| `--mediasfu-verbose` | print every SDK log line |
+
+`tools/` has the scripted staging proofs. They need a local relay to the staging test proxy (`tools/staging-rooms-relay.cjs`) and a portable Godot (`tools/env.cjs`). They delete every room they create.
+
+## Limitations
+
+- **Device choice needs the Windows bridge and client SDK in this repo** (client SDK branch `feat/godot-friendly` or later). With an older SDK the add-on builds without it, and the bridge uses the first camera and Windows' default communications microphone and speaker. Device ops refuse while `AudioSource` is `TestTone`.
+- **The bridge sends VP8, VP9 or H264, VP8 first.** The Windows bridge decodes H264 with Media Foundation. The add-on sends VP8 unless you set `PreferredSendVideoCodec`; sending H264 from Godot is untested.
+- **Remote audio plays straight to the system output,** not through Godot's audio buses, so it cannot be positioned in 3D.
+- **Self view from the bridge on Windows only.** Other bridges have no local frames yet; there the self view and the sent video are separate captures of the camera.

@@ -1,0 +1,71 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Web guest</title><link rel="stylesheet" href="main.css"></head>
+<body style="margin:0"><div id="root" style="height:100vh"></div>
+<script>
+window.process = { env: {} };
+// Test page only. Camera: a moving canvas pattern. Microphone: a quiet 523.25 Hz tone (C5), which the Godot side
+// detects in what its speakers play. Every RTCPeerConnection is kept so the test can read receive/send stats.
+(() => {
+  const P = new URLSearchParams(location.search);
+  const TONE_HZ = Number(P.get('toneHz') || 523.25);
+  const TONE_GAIN = Number(P.get('toneGain') || 0.08);
+  window.__pcs = [];
+  const NativePC = window.RTCPeerConnection;
+  window.RTCPeerConnection = function (...args) { const pc = new NativePC(...args); window.__pcs.push(pc); return pc; };
+  window.RTCPeerConnection.prototype = NativePC.prototype;
+  Object.setPrototypeOf(window.RTCPeerConnection, NativePC);
+  const md = navigator.mediaDevices; if (!md) return;
+  const fakeVideo = () => {
+    const c = document.createElement('canvas'); c.width = 640; c.height = 360; const g = c.getContext('2d'); let t = 0;
+    setInterval(() => { t++; g.fillStyle = '#0b3d5c'; g.fillRect(0, 0, 640, 360); g.fillStyle = '#ffcc00';
+      g.fillRect((t * 6) % 640, 120, 120, 120); g.fillStyle = '#fff'; g.font = '40px sans-serif'; g.fillText('WEB GUEST ' + t, 30, 60); }, 33);
+    return c.captureStream(30).getVideoTracks()[0];
+  };
+  const fakeAudio = () => {
+    const ac = new AudioContext(); const o = ac.createOscillator(); const gain = ac.createGain();
+    o.frequency.value = TONE_HZ; gain.gain.value = TONE_GAIN; const d = ac.createMediaStreamDestination();
+    o.connect(gain); gain.connect(d); o.start(); return d.stream.getAudioTracks()[0];
+  };
+  md.getUserMedia = async (c) => new MediaStream([...(c && c.video ? [fakeVideo()] : []), ...(c && c.audio ? [fakeAudio()] : [])]);
+  md.enumerateDevices = async () => [{ deviceId: 'fake-cam', kind: 'videoinput', label: 'Test pattern', groupId: 'g' },
+    { deviceId: 'fake-mic', kind: 'audioinput', label: 'Tone', groupId: 'g' }];
+  // Remote audio is only decoded while something plays it, and the guest runs without the SDK's UI: play each remote
+  // audio track through an <audio> element and measure its level with an analyser (RMS of the decoded samples).
+  window.__listeners = {};
+  window.__listenRemoteAudio = () => {
+    let added = 0;
+    for (const pc of window.__pcs) for (const r of pc.getReceivers()) {
+      const t = r.track;
+      if (!t || t.kind !== 'audio' || t.readyState !== 'live' || window.__listeners[t.id]) continue;
+      const stream = new MediaStream([t]);
+      const el = document.createElement('audio'); el.autoplay = true; el.srcObject = stream; document.body.appendChild(el);
+      el.play().catch(() => {});
+      const ac = new AudioContext(); const an = ac.createAnalyser(); an.fftSize = 2048;
+      ac.createMediaStreamSource(stream).connect(an); ac.resume().catch(() => {});
+      window.__listeners[t.id] = { an, buf: new Float32Array(an.fftSize) };
+      added++;
+    }
+    return added;
+  };
+  window.__remoteAudioRms = () => Object.entries(window.__listeners).map(([id, l]) => {
+    l.an.getFloatTimeDomainData(l.buf); let sum = 0; for (const v of l.buf) sum += v * v;
+    return { id, rms: Math.sqrt(sum / l.buf.length) };
+  });
+  // Receive and send counters, summed per kind over every connection.
+  window.__mediaStats = async () => {
+    const out = { inbound: [], outbound: [] };
+    for (const pc of window.__pcs) {
+      if (pc.connectionState === 'closed') continue;
+      const report = await pc.getStats();
+      report.forEach((s) => {
+        if (s.type === 'inbound-rtp') out.inbound.push({ kind: s.kind, packetsReceived: s.packetsReceived, audioLevel: s.audioLevel,
+          totalAudioEnergy: s.totalAudioEnergy, totalSamplesReceived: s.totalSamplesReceived, framesDecoded: s.framesDecoded,
+          frameWidth: s.frameWidth, codecId: s.codecId });
+        if (s.type === 'outbound-rtp') out.outbound.push({ kind: s.kind, packetsSent: s.packetsSent, framesEncoded: s.framesEncoded });
+      });
+    }
+    out.remoteAudioRms = window.__remoteAudioRms();
+    return out;
+  };
+})();
+</script>
+<script src="bundle.js"></script></body></html>

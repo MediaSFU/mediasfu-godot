@@ -1,0 +1,28 @@
+{
+  "run": "selfview1",
+  "godot": {
+    "exitCode": 0,
+    "joined": true,
+    "bridge": "C:\\Users\\addo1\\Projects\\mediasfu-godot\\addons\\mediasfu\\bin\\windows-x86_64\\MediaSFUNativeBridge.dll",
+    "remoteVideo": null,
+    "screenshotWithVideo": false,
+    "leftCleanly": true,
+    "quit": true,
+    "tiles": [],
+    "audio": [],
+    "selfView": [
+      "Self-view unavailable: No camera feeds after 5 s (CameraServer found none)."
+    ],
+    "errors": [
+      "ERROR_CONTENT. Session error description: Failed to apply the description for m= section with mid='1': Failed to setup RTCP mux..\r"
+    ]
+  },
+  "rooms": [
+    {
+      "roomName": "s0camx0lc0dh493358o",
+      "gone": true,
+      "status": 400,
+      "error": "Room does not exist. This room has ended."
+    }
+  ]
+}

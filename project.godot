@@ -1,0 +1,27 @@
+; Engine configuration file.
+config_version=5
+
+[application]
+
+config/name="MediaSFU Godot Sample"
+config/description="Video call quickstart for the MediaSFU Godot add-on."
+run/main_scene="res://sample/Main.tscn"
+config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+
+[dotnet]
+
+project/assembly_name="MediaSfuGodot"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/mediasfu/plugin.cfg")
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

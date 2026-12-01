@@ -1,0 +1,29 @@
+{
+  "run": "selfview2-bridge",
+  "godot": {
+    "exitCode": 0,
+    "joined": true,
+    "bridge": "C:\\Users\\addo1\\Projects\\mediasfu-godot\\addons\\mediasfu\\bin\\windows-x86_64\\MediaSFUNativeBridge.dll",
+    "remoteVideo": null,
+    "screenshotWithVideo": false,
+    "leftCleanly": true,
+    "quit": true,
+    "tiles": [],
+    "audio": [],
+    "selfView": [
+      "Self-view: the bridge's copy of the sent camera track.",
+      "Self-view: 397 frames of the sent camera track shown at 1280x720; per frame 1.14 ms on the main thread, 5.19 ms on a worker."
+    ],
+    "errors": [
+      "ERROR_CONTENT. Session error description: Failed to apply the description for m= section with mid='1': Failed to setup RTCP mux..\r"
+    ]
+  },
+  "rooms": [
+    {
+      "roomName": "s0camx0osj5f17151ge",
+      "gone": true,
+      "status": 400,
+      "error": "Room does not exist. This room has ended."
+    }
+  ]
+}

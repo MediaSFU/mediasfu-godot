@@ -1,0 +1,31 @@
+<!-- Import this from your game's .csproj, after the Sdk line:
+       <Import Project="addons/mediasfu/MediaSfu.Godot.targets" />
+     It adds the two MediaSFU SDK assemblies (built from source by lib/), keeps lib/ out of the game assembly, and
+     copies the native bridge next to the game assemblies, which is where an exported game loads it from (data_*). -->
+<Project>
+  <PropertyGroup>
+    <MediaSfuAddonDir>$(MSBuildThisFileDirectory)</MediaSfuAddonDir>
+    <!-- Same default as lib/Directory.Build.props; override it the same way. -->
+    <MediaSfuUnityClientDir Condition="'$(MediaSfuUnityClientDir)' == ''">$(MSBuildThisFileDirectory)..\..\..\Projecte\mediasfu-mediasoup-client-unity</MediaSfuUnityClientDir>
+    <MediaSfuEngineSource>$(MediaSfuUnityClientDir)\Runtime\MediaSfuNativePluginWebRtcEngine.cs</MediaSfuEngineSource>
+    <!-- Device choice and the bridge's self-view frames need an SDK with those calls (client SDK branch
+         feat/godot-friendly or later). Without them the add-on builds as before: default devices, CameraServer self view. -->
+    <MediaSfuDeviceOps Condition="'$(MediaSfuDeviceOps)' == '' And Exists('$(MediaSfuEngineSource)')">$([System.IO.File]::ReadAllText('$(MediaSfuEngineSource)').Contains('MediaSfuUnityCopyLocalVideoFrame'))</MediaSfuDeviceOps>
+    <DefineConstants Condition="'$(MediaSfuDeviceOps)' == 'True' Or '$(MediaSfuDeviceOps)' == 'true'">$(DefineConstants);MEDIASFU_DEVICE_OPS</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- lib/ holds the SDK build projects; their obj/ folders contain generated .cs files. -->
+    <Compile Remove="$(MediaSfuAddonDir)lib/**" />
+    <None Remove="$(MediaSfuAddonDir)lib/**" />
+    <ProjectReference Include="$(MediaSfuAddonDir)lib/MediaSFU.Unity.Runtime/MediaSFU.Unity.Runtime.csproj" />
+  </ItemGroup>
+
+  <!-- Windows x64 bridge. Editor runs load it from res://addons/mediasfu/bin/windows-x86_64/; exported games from the
+       assembly folder (data_<project>_windows_x86_64), because a native library inside a .pck can't be loaded. -->
+  <ItemGroup Condition="'$(RuntimeIdentifier)' == '' Or $(RuntimeIdentifier.StartsWith('win'))">
+    <None Remove="$(MediaSfuAddonDir)bin/windows-x86_64/MediaSFUNativeBridge.dll" />
+    <None Include="$(MediaSfuAddonDir)bin/windows-x86_64/MediaSFUNativeBridge.dll" Link="MediaSFUNativeBridge.dll"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

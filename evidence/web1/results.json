@@ -1,0 +1,473 @@
+{
+  "run": "web1",
+  "devices": [
+    "output LG FULL HD (NVIDIA High Definition Audio)",
+    "output Speakers (Realtek(R) Audio)  [default: console, multimedia]",
+    "output LG FULL HD (NVIDIA High Definition Audio)  [default: communications]",
+    "input  Microphone (Camo)  [default: communications]",
+    "input  Microphone Array (Intelr Smart Sound Technology for Digital Microphones)  [default: console, multimedia]"
+  ],
+  "web": {
+    "samples": [
+      {
+        "t": 33,
+        "inbound": [
+          {
+            "kind": "video",
+            "packetsReceived": 40,
+            "framesDecoded": 0
+          },
+          {
+            "kind": "video",
+            "packetsReceived": 1351,
+            "framesDecoded": 431,
+            "frameWidth": 1280,
+            "codecId": "CIT01_96"
+          }
+        ],
+        "outbound": [
+          {
+            "kind": "audio",
+            "packetsSent": 1094
+          },
+          {
+            "kind": "video",
+            "packetsSent": 1085,
+            "framesEncoded": 609
+          },
+          {
+            "kind": "video",
+            "packetsSent": 1,
+            "framesEncoded": 0
+          },
+          {
+            "kind": "video",
+            "packetsSent": 615,
+            "framesEncoded": 609
+          }
+        ]
+      },
+      {
+        "t": 36,
+        "inbound": [
+          {
+            "kind": "video",
+            "packetsReceived": 48,
+            "framesDecoded": 0
+          },
+          {
+            "kind": "video",
+            "packetsReceived": 1535,
+            "framesDecoded": 492,
+            "frameWidth": 1280,
+            "codecId": "CIT01_96"
+          }
+        ],
+        "outbound": [
+          {
+            "kind": "audio",
+            "packetsSent": 1245
+          },
+          {
+            "kind": "video",
+            "packetsSent": 1232,
+            "framesEncoded": 699
+          },
+          {
+            "kind": "video",
+            "packetsSent": 1,
+            "framesEncoded": 0
+          },
+          {
+            "kind": "video",
+            "packetsSent": 705,
+            "framesEncoded": 699
+          }
+        ]
+      },
+      {
+        "t": 39,
+        "inbound": [
+          {
+            "kind": "video",
+            "packetsReceived": 48,
+            "framesDecoded": 0
+          },
+          {
+            "kind": "video",
+            "packetsReceived": 1743,
+            "framesDecoded": 553,
+            "frameWidth": 1280,
+            "codecId": "CIT01_96"
+          }
+        ],
+        "outbound": [
+          {
+            "kind": "audio",
+            "packetsSent": 1396
+          },
+          {
+            "kind": "video",
+            "packetsSent": 1397,
+            "framesEncoded": 790
+          },
+          {
+            "kind": "video",
+            "packetsSent": 1,
+            "framesEncoded": 0
+          },
+          {
+            "kind": "video",
+            "packetsSent": 796,
+            "framesEncoded": 790
+          }
+        ]
+      },
+      {
+        "t": 42,
+        "inbound": [
+          {
+            "kind": "video",
+            "packetsReceived": 56,
+            "framesDecoded": 0
+          },
+          {
+            "kind": "video",
+            "packetsReceived": 1949,
+            "framesDecoded": 615,
+            "frameWidth": 1280,
+            "codecId": "CIT01_96"
+          }
+        ],
+        "outbound": [
+          {
+            "kind": "audio",
+            "packetsSent": 1547
+          },
+          {
+            "kind": "video",
+            "packetsSent": 1549,
+            "framesEncoded": 880
+          },
+          {
+            "kind": "video",
+            "packetsSent": 1,
+            "framesEncoded": 0
+          },
+          {
+            "kind": "video",
+            "packetsSent": 886,
+            "framesEncoded": 880
+          }
+        ]
+      },
+      {
+        "t": 45,
+        "inbound": [
+          {
+            "kind": "video",
+            "packetsReceived": 64,
+            "framesDecoded": 0
+          },
+          {
+            "kind": "video",
+            "packetsReceived": 2135,
+            "framesDecoded": 676,
+            "frameWidth": 1280,
+            "codecId": "CIT01_96"
+          }
+        ],
+        "outbound": [
+          {
+            "kind": "audio",
+            "packetsSent": 1698
+          },
+          {
+            "kind": "video",
+            "packetsSent": 1701,
+            "framesEncoded": 970
+          },
+          {
+            "kind": "video",
+            "packetsSent": 1,
+            "framesEncoded": 0
+          },
+          {
+            "kind": "video",
+            "packetsSent": 976,
+            "framesEncoded": 971
+          }
+        ]
+      },
+      {
+        "t": 48,
+        "inbound": [
+          {
+            "kind": "video",
+            "packetsReceived": 64,
+            "framesDecoded": 0
+          },
+          {
+            "kind": "video",
+            "packetsReceived": 2347,
+            "framesDecoded": 738,
+            "frameWidth": 1280,
+            "codecId": "CIT01_96"
+          }
+        ],
+        "outbound": [
+          {
+            "kind": "audio",
+            "packetsSent": 1849
+          },
+          {
+            "kind": "video",
+            "packetsSent": 1856,
+            "framesEncoded": 1061
+          },
+          {
+            "kind": "video",
+            "packetsSent": 1,
+            "framesEncoded": 0
+          },
+          {
+            "kind": "video",
+            "packetsSent": 1067,
+            "framesEncoded": 1061
+          }
+        ]
+      },
+      {
+        "t": 53,
+        "inbound": [
+          {
+            "kind": "video",
+            "packetsReceived": 64,
+            "framesDecoded": 0
+          },
+          {
+            "kind": "video",
+            "packetsReceived": 2669,
+            "framesDecoded": 845,
+            "frameWidth": 1280,
+            "codecId": "CIT01_96"
+          }
+        ],
+        "outbound": [
+          {
+            "kind": "audio",
+            "packetsSent": 2117
+          },
+          {
+            "kind": "video",
+            "packetsSent": 2143,
+            "framesEncoded": 1222
+          },
+          {
+            "kind": "video",
+            "packetsSent": 1,
+            "framesEncoded": 0
+          },
+          {
+            "kind": "video",
+            "packetsSent": 1228,
+            "framesEncoded": 1222
+          }
+        ]
+      },
+      {
+        "t": 56,
+        "inbound": [
+          {
+            "kind": "video",
+            "packetsReceived": 64,
+            "framesDecoded": 0
+          },
+          {
+            "kind": "video",
+            "packetsReceived": 2841,
+            "framesDecoded": 906,
+            "frameWidth": 1280,
+            "codecId": "CIT01_96"
+          }
+        ],
+        "outbound": [
+          {
+            "kind": "audio",
+            "packetsSent": 2268
+          },
+          {
+            "kind": "video",
+            "packetsSent": 2284,
+            "framesEncoded": 1313
+          },
+          {
+            "kind": "video",
+            "packetsSent": 1,
+            "framesEncoded": 0
+          },
+          {
+            "kind": "video",
+            "packetsSent": 1319,
+            "framesEncoded": 1313
+          }
+        ]
+      }
+    ],
+    "state": {
+      "validated": true,
+      "roomName": "s0camx0kfupi15814uo",
+      "audioAlreadyOn": false,
+      "videoAlreadyOn": false,
+      "participants": []
+    },
+    "paramKeys": "747 keys; has getUpdatedAllParams=true",
+    "turnOn": "ok",
+    "remoteVideosShown": 3,
+    "screenshot": "C:\\Users\\addo1\\Projects\\mediasfu-godot\\evidence\\web1\\web-guest-sees-godot.png"
+  },
+  "room": "s0camx0kfupi15814uo",
+  "loopback": {
+    "device": "LG FULL HD (NVIDIA High Definition Audio)",
+    "role": "communications",
+    "sampleRate": 48000,
+    "freq": 523.25,
+    "seconds": 20,
+    "toneSeconds": 20,
+    "perSecond": [
+      {
+        "rms": 0.056172,
+        "toneShare": 1
+      },
+      {
+        "rms": 0.056164,
+        "toneShare": 0.999
+      },
+      {
+        "rms": 0.056156,
+        "toneShare": 1
+      },
+      {
+        "rms": 0.056163,
+        "toneShare": 1
+      },
+      {
+        "rms": 0.056157,
+        "toneShare": 0.981
+      },
+      {
+        "rms": 0.056161,
+        "toneShare": 0.993
+      },
+      {
+        "rms": 0.056169,
+        "toneShare": 1
+      },
+      {
+        "rms": 0.056163,
+        "toneShare": 0.999
+      },
+      {
+        "rms": 0.056162,
+        "toneShare": 1
+      },
+      {
+        "rms": 0.056163,
+        "toneShare": 1
+      },
+      {
+        "rms": 0.056165,
+        "toneShare": 1
+      },
+      {
+        "rms": 0.056164,
+        "toneShare": 0.999
+      },
+      {
+        "rms": 0.05613,
+        "toneShare": 0.997
+      },
+      {
+        "rms": 0.056164,
+        "toneShare": 0.998
+      },
+      {
+        "rms": 0.056163,
+        "toneShare": 1
+      },
+      {
+        "rms": 0.055832,
+        "toneShare": 0.983
+      },
+      {
+        "rms": 0.056168,
+        "toneShare": 0.987
+      },
+      {
+        "rms": 0.055416,
+        "toneShare": 0.921
+      },
+      {
+        "rms": 0.056166,
+        "toneShare": 0.997
+      },
+      {
+        "rms": 0.056165,
+        "toneShare": 0.998
+      }
+    ]
+  },
+  "godot": {
+    "exitCode": 0,
+    "joined": true,
+    "bridge": "C:\\Users\\addo1\\Projects\\mediasfu-godot\\addons\\mediasfu\\bin\\windows-x86_64\\MediaSFUNativeBridge.dll",
+    "remoteVideo": "Rendering webguest at 320x180 (swizzle Shader).",
+    "screenshotWithVideo": true,
+    "leftCleanly": true,
+    "quit": true,
+    "tiles": [
+      "Tile webguest: 1061 frames shown at 320x180, 28.2 fps; per frame 0.26 ms on the main thread (GPU upload), 0.67 ms on a worker (bridge copy + Image, swizzle 0.00), 46 decoded frames skipped."
+    ],
+    "audio": [
+      "Audio stats, audio 79f59479-5e5c-4e41-8a27-d3d5568bc241: {kind=audio packetsReceived=366 packetsLost=0 audioLevel=0.07995849482711265 totalAudioEnergy=0.04617246734224997 totalSamplesReceived=67440 concealedSamples=9236}",
+      "Audio stats, audio 79f59479-5e5c-4e41-8a27-d3d5568bc241: {kind=audio packetsReceived=865 packetsLost=0 audioLevel=0.07995849482711265 totalAudioEnergy=0.1102339435103223 totalSamplesReceived=147600 concealedSamples=10018}",
+      "Before leave, audio 79f59479-5e5c-4e41-8a27-d3d5568bc241: {kind=audio packetsReceived=1361 packetsLost=0 audioLevel=0.07995849482711265 totalAudioEnergy=0.1737200171978519 totalSamplesReceived=227040 concealedSamples=10938}"
+    ],
+    "selfView": [],
+    "errors": [
+      "ERROR_CONTENT. Session error description: Failed to apply the description for m= section with mid='1': Failed to setup RTCP mux..\r"
+    ]
+  },
+  "rooms": [
+    {
+      "roomName": "s0camx0jgark35242qy",
+      "gone": true,
+      "status": 400,
+      "error": "Room does not exist. This room has ended."
+    },
+    {
+      "roomName": "s0camx0jk8pb3034230",
+      "gone": true,
+      "status": 400,
+      "error": "Room does not exist. This room has ended."
+    },
+    {
+      "roomName": "s0camx0jon6h689107g2",
+      "gone": true,
+      "status": 400,
+      "error": "Room does not exist. This room has ended."
+    },
+    {
+      "roomName": "s0camx0jwrsc90865qw",
+      "gone": true,
+      "status": 400,
+      "error": "Room does not exist."
+    },
+    {
+      "roomName": "s0camx0kfupi15814uo",
+      "gone": true,
+      "status": 400,
+      "error": "Room does not exist. This room has ended."
+    }
+  ]
+}

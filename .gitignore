@@ -1,0 +1,17 @@
+# Godot
+.godot/
+*.translation
+export_credentials.cfg
+# .NET build output (game and the add-on's SDK build projects)
+bin/
+obj/
+addons/mediasfu/lib/*/bin/
+addons/mediasfu/lib/*/obj/
+!addons/mediasfu/bin/
+# Exports and run output
+build/
+evidence/**/*.log
+tools/webclient/bundle.js
+tools/webclient/main.css
+tools/audio-probe/bin/
+tools/audio-probe/obj/

@@ -1,0 +1,17 @@
+<Project Sdk="Godot.NET.Sdk/4.7.2">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <RootNamespace>MediaSfuGodotSample</RootNamespace>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Test tooling (Node scripts, the audio probe) is not part of the game. -->
+    <Compile Remove="tools/**;evidence/**" />
+    <None Remove="tools/**;evidence/**" />
+  </ItemGroup>
+
+  <!-- The MediaSFU add-on: SDK assemblies and the native bridge. -->
+  <Import Project="addons/mediasfu/MediaSfu.Godot.targets" />
+</Project>

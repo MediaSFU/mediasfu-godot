@@ -1,0 +1,52 @@
+{
+  "results": [
+    {
+      "n": 1,
+      "room": "s0camx0j8mdx16515ga",
+      "B": {
+        "exitCode": 0,
+        "joined": true,
+        "bridge": "C:\\Users\\addo1\\Projects\\mediasfu-godot\\addons\\mediasfu\\bin\\windows-x86_64\\MediaSFUNativeBridge.dll",
+        "remoteVideo": "Rendering godothost at 1280x720 (swizzle Shader).",
+        "screenshotWithVideo": true,
+        "leftCleanly": true,
+        "quit": true,
+        "tiles": [
+          "Tile godothost: 318 frames shown at 1280x720, 21.1 fps; per frame 6.53 ms (copy 0.95, swizzle 0.00, upload 5.58), 2 decoded frames skipped."
+        ],
+        "audio": [
+          "Before leave, audio 37a840ab-48d2-48bd-a260-bcdc97b35f5a: {kind=audio packetsReceived=254 packetsLost=0 audioLevel=0.001709036530655843 totalAudioEnergy=8.399216870477032E-06 totalSamplesReceived=49360 concealedSamples=8800}"
+        ],
+        "selfView": [],
+        "errors": [
+          "ERROR_CONTENT. Session error description: Failed to apply the description for m= section with mid='1': Failed to setup RTCP mux..\r"
+        ]
+      },
+      "A": {
+        "exitCode": 0,
+        "joined": true,
+        "bridge": "C:\\Users\\addo1\\Projects\\mediasfu-godot\\addons\\mediasfu\\bin\\windows-x86_64\\MediaSFUNativeBridge.dll",
+        "remoteVideo": "Rendering godotguest at 1280x720 (swizzle Shader).",
+        "screenshotWithVideo": true,
+        "leftCleanly": true,
+        "quit": true,
+        "tiles": [],
+        "audio": [
+          "Audio stats, audio 229fd138-e365-4d23-bcf8-75c4dce413a8: {kind=audio packetsReceived=340 packetsLost=0 audioLevel=0.0004882961516159551 totalAudioEnergy=1.62354335087676E-06 totalSamplesReceived=62880 concealedSamples=8780}"
+        ],
+        "selfView": [],
+        "errors": [
+          "ERROR_CONTENT. Session error description: Failed to apply the description for m= section with mid='1': Failed to setup RTCP mux..\r"
+        ]
+      }
+    }
+  ],
+  "rooms": [
+    {
+      "roomName": "s0camx0j8mdx16515ga",
+      "gone": true,
+      "status": 400,
+      "error": "Room does not exist. This room has ended."
+    }
+  ]
+}

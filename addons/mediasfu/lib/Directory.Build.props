@@ -1,0 +1,18 @@
+<!-- Where the Unity SDK sources live. The two assemblies below compile them in place, unchanged.
+     Override on the command line or in the environment, for example:
+       dotnet build -p:MediaSfuUnitySdkDir=D:\src\mediasfu-unity-sdk -p:MediaSfuUnityClientDir=D:\src\mediasfu-mediasoup-client-unity
+     The defaults expect the SDK repos in ..\Projecte\ next to this repo's folder. -->
+<Project>
+  <PropertyGroup>
+    <MediaSfuUnitySdkDir Condition="'$(MediaSfuUnitySdkDir)' == ''">$(MSBuildThisFileDirectory)..\..\..\..\Projecte\mediasfu-unity-sdk</MediaSfuUnitySdkDir>
+    <MediaSfuUnityClientDir Condition="'$(MediaSfuUnityClientDir)' == ''">$(MSBuildThisFileDirectory)..\..\..\..\Projecte\mediasfu-mediasoup-client-unity</MediaSfuUnityClientDir>
+    <!-- Unity's scripting profile: the sources must keep building for Unity, so build them the same way here. -->
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <NoWarn>$(NoWarn);CS0414;CS0649;CS0169</NoWarn>
+    <!-- Godot builds (dotnet build / publish) pass a RuntimeIdentifier; these libraries are platform-neutral. -->
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+  </PropertyGroup>
+</Project>

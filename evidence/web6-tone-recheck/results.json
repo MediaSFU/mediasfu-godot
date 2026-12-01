@@ -1,0 +1,242 @@
+{
+  "run": "web6-tone-recheck",
+  "devices": [
+    "output Speakers (Realtek(R) Audio)  [default: console, multimedia, communications]",
+    "input  Microphone (Camo)  [default: communications]",
+    "input  Microphone Array (Intelr Smart Sound Technology for Digital Microphones)  [default: console, multimedia]"
+  ],
+  "web": {
+    "samples": [
+      {
+        "t": 48,
+        "inbound": [
+          {
+            "kind": "audio",
+            "packetsReceived": 1547,
+            "audioLevel": 0,
+            "totalAudioEnergy": 0,
+            "totalSamplesReceived": 0,
+            "codecId": "CIT01_0"
+          },
+          {
+            "kind": "video",
+            "packetsReceived": 56,
+            "framesDecoded": 0
+          },
+          {
+            "kind": "video",
+            "packetsReceived": 2134,
+            "framesDecoded": 681,
+            "frameWidth": 1280,
+            "codecId": "CIT01_96"
+          }
+        ],
+        "outbound": [],
+        "remoteAudioRms": [
+          {
+            "id": "7915383f-0563-498a-b3d2-9fab8c9220fe",
+            "rms": 0
+          }
+        ]
+      },
+      {
+        "t": 51,
+        "inbound": [
+          {
+            "kind": "audio",
+            "packetsReceived": 1701,
+            "audioLevel": 0,
+            "totalAudioEnergy": 0,
+            "totalSamplesReceived": 5680,
+            "codecId": "CIT01_0"
+          },
+          {
+            "kind": "video",
+            "packetsReceived": 56,
+            "framesDecoded": 0
+          },
+          {
+            "kind": "video",
+            "packetsReceived": 2355,
+            "framesDecoded": 748,
+            "frameWidth": 1280,
+            "codecId": "CIT01_96"
+          }
+        ],
+        "outbound": [],
+        "remoteAudioRms": [
+          {
+            "id": "7915383f-0563-498a-b3d2-9fab8c9220fe",
+            "rms": 0
+          }
+        ]
+      },
+      {
+        "t": 54,
+        "inbound": [
+          {
+            "kind": "audio",
+            "packetsReceived": 1854,
+            "audioLevel": 0.0004882961516159551,
+            "totalAudioEnergy": 1.9074650534636134e-7,
+            "totalSamplesReceived": 30080,
+            "codecId": "CIT01_0"
+          },
+          {
+            "kind": "video",
+            "packetsReceived": 64,
+            "framesDecoded": 0
+          },
+          {
+            "kind": "video",
+            "packetsReceived": 2575,
+            "framesDecoded": 816,
+            "frameWidth": 1280,
+            "codecId": "CIT01_96"
+          }
+        ],
+        "outbound": [],
+        "remoteAudioRms": [
+          {
+            "id": "7915383f-0563-498a-b3d2-9fab8c9220fe",
+            "rms": 0.0004882881080959786
+          }
+        ]
+      },
+      {
+        "t": 57,
+        "inbound": [
+          {
+            "kind": "audio",
+            "packetsReceived": 2005,
+            "audioLevel": 0.0004882961516159551,
+            "totalAudioEnergy": 9.108145630288714e-7,
+            "totalSamplesReceived": 54240,
+            "codecId": "CIT01_0"
+          },
+          {
+            "kind": "video",
+            "packetsReceived": 72,
+            "framesDecoded": 0
+          },
+          {
+            "kind": "video",
+            "packetsReceived": 2769,
+            "framesDecoded": 882,
+            "frameWidth": 1280,
+            "codecId": "CIT01_96"
+          }
+        ],
+        "outbound": [],
+        "remoteAudioRms": [
+          {
+            "id": "7915383f-0563-498a-b3d2-9fab8c9220fe",
+            "rms": 0.0004882881146045823
+          }
+        ]
+      },
+      {
+        "t": 60,
+        "inbound": [
+          {
+            "kind": "audio",
+            "packetsReceived": 2155,
+            "audioLevel": 0.0004882961516159551,
+            "totalAudioEnergy": 0.0000016308826207113755,
+            "totalSamplesReceived": 78400,
+            "codecId": "CIT01_0"
+          },
+          {
+            "kind": "video",
+            "packetsReceived": 72,
+            "framesDecoded": 0
+          },
+          {
+            "kind": "video",
+            "packetsReceived": 2986,
+            "framesDecoded": 947,
+            "frameWidth": 1280,
+            "codecId": "CIT01_96"
+          }
+        ],
+        "outbound": [],
+        "remoteAudioRms": [
+          {
+            "id": "7915383f-0563-498a-b3d2-9fab8c9220fe",
+            "rms": 0.0004882881080959786
+          }
+        ]
+      },
+      {
+        "t": 63,
+        "inbound": [
+          {
+            "kind": "audio",
+            "packetsReceived": 2306,
+            "audioLevel": 0.0004882961516159551,
+            "totalAudioEnergy": 0.00000234856634707705,
+            "totalSamplesReceived": 102480,
+            "codecId": "CIT01_0"
+          },
+          {
+            "kind": "video",
+            "packetsReceived": 80,
+            "framesDecoded": 0
+          },
+          {
+            "kind": "video",
+            "packetsReceived": 3190,
+            "framesDecoded": 1013,
+            "frameWidth": 1280,
+            "codecId": "CIT01_96"
+          }
+        ],
+        "outbound": [],
+        "remoteAudioRms": [
+          {
+            "id": "7915383f-0563-498a-b3d2-9fab8c9220fe",
+            "rms": 0.0004882881080959786
+          }
+        ]
+      }
+    ],
+    "state": {
+      "validated": true,
+      "roomName": "s0camx0mlr9785190mu",
+      "audioAlreadyOn": false,
+      "videoAlreadyOn": false,
+      "participants": []
+    },
+    "paramKeys": "747 keys; has getUpdatedAllParams=true",
+    "turnOn": "ok",
+    "remoteVideosShown": 2,
+    "screenshot": "C:\\Users\\addo1\\Projects\\mediasfu-godot\\evidence\\web6-tone-recheck\\web-guest-sees-godot.png"
+  },
+  "room": "s0camx0mlr9785190mu",
+  "loopback": {
+    "error": "Godot never got the guest audio"
+  },
+  "godot": {
+    "exitCode": 0,
+    "joined": true,
+    "bridge": "C:\\Users\\addo1\\Projects\\mediasfu-godot\\addons\\mediasfu\\bin\\windows-x86_64\\MediaSFUNativeBridge.dll",
+    "remoteVideo": null,
+    "screenshotWithVideo": false,
+    "leftCleanly": true,
+    "quit": true,
+    "tiles": [],
+    "audio": [],
+    "selfView": [],
+    "errors": [
+      "ERROR_CONTENT. Session error description: Failed to apply the description for m= section with mid='1': Failed to setup RTCP mux..\r"
+    ]
+  },
+  "rooms": [
+    {
+      "roomName": "s0camx0mlr9785190mu",
+      "gone": true,
+      "status": 400,
+      "error": "Room does not exist. This room has ended."
+    }
+  ]
+}

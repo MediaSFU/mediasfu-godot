@@ -1,0 +1,14 @@
+<!-- Mirrors Runtime/MediaSFU.Runtime.asmdef of mediasfu-unity-sdk. Sources compiled unchanged from the repo. -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>MediaSFU.Unity.Runtime</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MediaSfuUnitySdkDir)\Runtime\**\*.cs" LinkBase="src" />
+    <ProjectReference Include="..\MediaSFU.MediasoupClientUnity.Runtime\MediaSFU.MediasoupClientUnity.Runtime.csproj" />
+  </ItemGroup>
+  <Target Name="MediaSfuCheckSdkSources" BeforeTargets="CoreCompile">
+    <Error Condition="!Exists('$(MediaSfuUnitySdkDir)\Runtime')"
+           Text="MediaSFU: Unity SDK sources not found at $(MediaSfuUnitySdkDir). Set MediaSfuUnitySdkDir (see lib/Directory.Build.props)." />
+  </Target>
+</Project>

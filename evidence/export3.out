@@ -1,0 +1,125 @@
+{
+ "n": 1,
+ "room": "s0camx0l1pyv44777m0",
+ "B": {
+  "exitCode": 0,
+  "joined": true,
+  "bridge": "C:\\Users\\addo1\\Projects\\mediasfu-godot\\build\\windows\\data_MediaSfuGodot_windows_x86_64\\MediaSFUNativeBridge.dll",
+  "remoteVideo": "Rendering godothost at 1280x720 (swizzle Shader).",
+  "screenshotWithVideo": true,
+  "leftCleanly": true,
+  "quit": true,
+  "tiles": [
+   "Tile godothost: 203 frames shown at 1280x720, 19.3 fps; per frame 1.72 ms on the main thread (GPU upload), 7.39 ms on a worker (bridge copy + Image, swizzle 0.00), 4 decoded frames skipped."
+  ],
+  "audio": [
+   "Audio stats, audio 1eaf3a66-0c39-4678-ae6c-61edd6ff212e: {kind=audio packetsReceived=0 packetsLost=0 totalAudioEnergy=0 totalSamplesReceived=0 concealedSamples=0}",
+   "Audio stats, audio 1eaf3a66-0c39-4678-ae6c-61edd6ff212e: {kind=audio packetsReceived=0 packetsLost=0 totalAudioEnergy=0 totalSamplesReceived=0 concealedSamples=0}",
+   "Before leave, audio 1eaf3a66-0c39-4678-ae6c-61edd6ff212e: {kind=audio packetsReceived=0 packetsLost=0 totalAudioEnergy=0 totalSamplesReceived=0 concealedSamples=0}"
+  ],
+  "selfView": [],
+  "errors": [
+   "ERROR_CONTENT. Session error description: Failed to apply the description for m= section with mid='1': Failed to setup RTCP mux..\r"
+  ]
+ },
+ "A": {
+  "exitCode": 0,
+  "joined": true,
+  "bridge": "C:\\Users\\addo1\\Projects\\mediasfu-godot\\build\\windows\\data_MediaSfuGodot_windows_x86_64\\MediaSFUNativeBridge.dll",
+  "remoteVideo": "Rendering godotguest at 1280x720 (swizzle Shader).",
+  "screenshotWithVideo": true,
+  "leftCleanly": true,
+  "quit": true,
+  "tiles": [],
+  "audio": [
+   "Audio stats, audio 58981bcc-9897-430a-9aa4-3631c4643096: {kind=audio packetsReceived=0 packetsLost=0 totalAudioEnergy=0 totalSamplesReceived=0 concealedSamples=0}"
+  ],
+  "selfView": [],
+  "errors": [
+   "ERROR_CONTENT. Session error description: Failed to apply the description for m= section with mid='1': Failed to setup RTCP mux..\r"
+  ]
+ }
+}
+{
+ "n": 2,
+ "room": "s0camx0l36vr2374lm",
+ "B": {
+  "exitCode": 0,
+  "joined": true,
+  "bridge": "C:\\Users\\addo1\\Projects\\mediasfu-godot\\build\\windows\\data_MediaSfuGodot_windows_x86_64\\MediaSFUNativeBridge.dll",
+  "remoteVideo": "Rendering godothost at 1280x720 (swizzle Shader).",
+  "screenshotWithVideo": true,
+  "leftCleanly": true,
+  "quit": true,
+  "tiles": [
+   "Tile godothost: 411 frames shown at 1280x720, 20.7 fps; per frame 1.69 ms on the main thread (GPU upload), 8.41 ms on a worker (bridge copy + Image, swizzle 0.00), 9 decoded frames skipped."
+  ],
+  "audio": [
+   "Audio stats, audio 9ab326b3-e041-4e48-992f-c6880c7c8d4e: {kind=audio packetsReceived=0 packetsLost=0 totalAudioEnergy=0 totalSamplesReceived=0 concealedSamples=0}",
+   "Before leave, audio 9ab326b3-e041-4e48-992f-c6880c7c8d4e: {kind=audio packetsReceived=0 packetsLost=0 totalAudioEnergy=0 totalSamplesReceived=0 concealedSamples=0}"
+  ],
+  "selfView": [],
+  "errors": [
+   "ERROR_CONTENT. Session error description: Failed to apply the description for m= section with mid='1': Failed to setup RTCP mux..\r"
+  ]
+ },
+ "A": {
+  "exitCode": 0,
+  "joined": true,
+  "bridge": "C:\\Users\\addo1\\Projects\\mediasfu-godot\\build\\windows\\data_MediaSfuGodot_windows_x86_64\\MediaSFUNativeBridge.dll",
+  "remoteVideo": "Rendering godotguest at 1280x720 (swizzle Shader).",
+  "screenshotWithVideo": true,
+  "leftCleanly": true,
+  "quit": true,
+  "tiles": [],
+  "audio": [
+   "Audio stats, audio ed7a374f-3201-4eaf-ad10-bb8f99e0987d: {kind=audio packetsReceived=0 packetsLost=0 totalAudioEnergy=0 totalSamplesReceived=0 concealedSamples=0}"
+  ],
+  "selfView": [],
+  "errors": [
+   "ERROR_CONTENT. Session error description: Failed to apply the description for m= section with mid='1': Failed to setup RTCP mux..\r"
+  ]
+ }
+}
+{
+ "n": 3,
+ "room": "s0camx0l4nd84490vp",
+ "B": {
+  "exitCode": 0,
+  "joined": true,
+  "bridge": "C:\\Users\\addo1\\Projects\\mediasfu-godot\\build\\windows\\data_MediaSfuGodot_windows_x86_64\\MediaSFUNativeBridge.dll",
+  "remoteVideo": "Rendering godothost at 1280x720 (swizzle Shader).",
+  "screenshotWithVideo": true,
+  "leftCleanly": true,
+  "quit": true,
+  "tiles": [
+   "Tile godothost: 187 frames shown at 1280x720, 18.4 fps; per frame 1.69 ms on the main thread (GPU upload), 7.70 ms on a worker (bridge copy + Image, swizzle 0.00), 3 decoded frames skipped."
+  ],
+  "audio": [
+   "Audio stats, audio 486e21cd-e069-4ea3-aa4d-58ce4c9900c6: {kind=audio packetsReceived=0 packetsLost=0 totalAudioEnergy=0 totalSamplesReceived=0 concealedSamples=0}",
+   "Before leave, audio 486e21cd-e069-4ea3-aa4d-58ce4c9900c6: {kind=audio packetsReceived=0 packetsLost=0 totalAudioEnergy=0 totalSamplesReceived=0 concealedSamples=0}"
+  ],
+  "selfView": [],
+  "errors": [
+   "ERROR_CONTENT. Session error description: Failed to apply the description for m= section with mid='1': Failed to setup RTCP mux..\r"
+  ]
+ },
+ "A": {
+  "exitCode": 0,
+  "joined": true,
+  "bridge": "C:\\Users\\addo1\\Projects\\mediasfu-godot\\build\\windows\\data_MediaSfuGodot_windows_x86_64\\MediaSFUNativeBridge.dll",
+  "remoteVideo": "Rendering godotguest at 1280x720 (swizzle Shader).",
+  "screenshotWithVideo": true,
+  "leftCleanly": true,
+  "quit": true,
+  "tiles": [],
+  "audio": [
+   "Audio stats, audio bddbb0f2-ace7-436b-a8e2-a932a4b7c1dc: {kind=audio packetsReceived=0 packetsLost=0 totalAudioEnergy=0 totalSamplesReceived=0 concealedSamples=0}"
+  ],
+  "selfView": [],
+  "errors": [
+   "ERROR_CONTENT. Session error description: Failed to apply the description for m= section with mid='1': Failed to setup RTCP mux..\r"
+  ]
+ }
+}
+rooms after the run: [{"roomName":"s0camx0l1pyv44777m0","gone":true,"status":400,"error":"Room does not exist. This room has ended."},{"roomName":"s0camx0l36vr2374lm","gone":true,"status":400,"error":"Room does not exist. This room has ended."},{"roomName":"s0camx0l4nd84490vp","gone":true,"status":400,"error":"Room does not exist. This room has ended."}]

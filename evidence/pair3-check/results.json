@@ -1,0 +1,17 @@
+{
+  "results": [
+    {
+      "n": 1,
+      "error": "A never joined",
+      "tail": "ui,sans-serif;color:#e8eef6;background:#060a13\"><p><strong>MediaSFU: video, voice, AI agent and live translation APIs</strong></p><p>MediaSFU is an all-in-one real-time communication platform. Launch video meetings, cloud phone, AI voice agents, live translation, and embeddable widgets, or build with SDKs on low-cost infrastructure. Audio from $0.0001 a minute, with 50,000 free minutes to start.</p><ul><li>WebRTC video meetings and large-scale streaming</li><li>AI voice agents with BYOK provider support</li><li>SIP/PSTN telephony integration</li><li>Real-time multilingual translation in 50+ languages</li><li>Embeddable click-to-call and AI agent widgets</li><li>Cloud recording, transcripts, and AI meeting notes</li><li>SDKs: React, Vue, Angular, React Native, Expo, Flutter, Swift, Kotlin and Unity</li></ul><p><a href=\"https://mediasfu.com/pricing\" style=\"color:#2dd4bf\">Pricing</a> · <a href=\"https://mediasfu.com/docs/\" style=\"color:#2dd4bf\">Developer docs</a> · <a href=\"https://mediasfu.com/llms.txt\" style=\"color:#2dd4bf\">llms.txt</a></p></div></noscript><div id=\"root\"></div><script>!function(){var e=document.querySelector(\"[data-mediasfu-prerender-path]\");if(e){var t=function(e){var t=e||\"/\";return t.length>1?t.replace(/\\/+$/,\"\"):t};t(e.getAttribute(\"data-mediasfu-prerender-path\"))!==t(window.location.pathname)&&(document.documentElement.setAttribute(\"data-mediasfu-route-mismatch\",\"true\"),document.getElementById(\"root\").style.visibility=\"hidden\")}}()</script></body></html>\r\n"
+    }
+  ],
+  "rooms": [
+    {
+      "roomName": "s0camx0k10gp777368i",
+      "gone": true,
+      "status": 400,
+      "error": "Room does not exist."
+    }
+  ]
+}

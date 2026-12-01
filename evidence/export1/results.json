@@ -1,0 +1,48 @@
+{
+  "results": [
+    {
+      "n": 1,
+      "room": "s0camx0ks2l323989mo",
+      "B": {
+        "exitCode": 0,
+        "joined": true,
+        "bridge": "C:\\Users\\addo1\\Projects\\mediasfu-godot\\build\\windows\\data_MediaSfuGodot_windows_x86_64\\MediaSFUNativeBridge.dll",
+        "remoteVideo": null,
+        "screenshotWithVideo": false,
+        "leftCleanly": true,
+        "quit": true,
+        "tiles": [],
+        "audio": [],
+        "selfView": [],
+        "errors": [
+          "ERROR_CONTENT. Session error description: Failed to apply the description for m= section with mid='1': Failed to setup RTCP mux..\r"
+        ]
+      },
+      "A": {
+        "exitCode": 0,
+        "joined": true,
+        "bridge": "C:\\Users\\addo1\\Projects\\mediasfu-godot\\build\\windows\\data_MediaSfuGodot_windows_x86_64\\MediaSFUNativeBridge.dll",
+        "remoteVideo": "Rendering godotguest at 1280x720 (swizzle Shader).",
+        "screenshotWithVideo": true,
+        "leftCleanly": true,
+        "quit": true,
+        "tiles": [],
+        "audio": [
+          "Audio stats, audio 55d557b9-a313-4098-8834-a0849953ce7b: {kind=audio packetsReceived=0 packetsLost=0 totalAudioEnergy=0 totalSamplesReceived=0 concealedSamples=0}"
+        ],
+        "selfView": [],
+        "errors": [
+          "ERROR_CONTENT. Session error description: Failed to apply the description for m= section with mid='1': Failed to setup RTCP mux..\r"
+        ]
+      }
+    }
+  ],
+  "rooms": [
+    {
+      "roomName": "s0camx0ks2l323989mo",
+      "gone": true,
+      "status": 400,
+      "error": "Room does not exist. This room has ended."
+    }
+  ]
+}
