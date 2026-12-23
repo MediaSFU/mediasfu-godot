@@ -75,7 +75,7 @@ namespace MediaSFU.Godot
 
         [Export] public AudioSourceKind AudioSource { get; set; } = AudioSourceKind.Microphone;
 
-        /// <summary>Optional, for example "VP8". The Windows bridge can't encode H264, so leave H264 out there.</summary>
+        /// <summary>Optional, for example "VP8", which is also the default. H264 from Godot is untested.</summary>
         [Export] public string PreferredSendVideoCodec { get; set; } = string.Empty;
 
         [Export] public MediaSfuSwizzle Swizzle { get; set; } = MediaSfuSwizzle.Shader;
@@ -776,7 +776,7 @@ namespace MediaSFU.Godot
 
         private void EmitError(string operation, string message)
         {
-            GD.Print($"[MediaSFU] {operation} failed: {message}");
+            GD.PushError($"[MediaSFU] {operation} failed: {message}");
             EmitSignal(SignalName.Failed, operation ?? string.Empty, message ?? string.Empty);
         }
     }

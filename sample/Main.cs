@@ -330,7 +330,7 @@ namespace MediaSfuGodotSample
             root.AddChild(form);
             _baseUrl = new LineEdit { PlaceholderText = "Your backend URL", CustomMinimumSize = new Vector2(260, 0) };
             _roomName = new LineEdit { PlaceholderText = "Room name", CustomMinimumSize = new Vector2(160, 0) };
-            _name = new LineEdit { PlaceholderText = "Your name", Text = "godotplayer", CustomMinimumSize = new Vector2(140, 0) };
+            _name = new LineEdit { PlaceholderText = "Your name", Text = "player1", CustomMinimumSize = new Vector2(140, 0) };
             _create = new Button { Text = "Create room" };
             _join = new Button { Text = "Join" };
             form.AddChild(_baseUrl);
@@ -381,7 +381,7 @@ namespace MediaSfuGodotSample
         private void ApplyForm()
         {
             _room.BaseUrl = _baseUrl.Text.Trim();
-            _room.DisplayName = string.IsNullOrWhiteSpace(_name.Text) ? "godotplayer" : _name.Text.Trim();
+            _room.DisplayName = string.IsNullOrWhiteSpace(_name.Text) ? "player1" : _name.Text.Trim();
             _selfView.CameraName = _selfViewCamera;
         }
 

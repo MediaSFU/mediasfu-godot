@@ -8,8 +8,8 @@
     <!-- Same default as lib/Directory.Build.props; override it the same way. -->
     <MediaSfuUnityClientDir Condition="'$(MediaSfuUnityClientDir)' == ''">$(MSBuildThisFileDirectory)..\..\..\Projecte\mediasfu-mediasoup-client-unity</MediaSfuUnityClientDir>
     <MediaSfuEngineSource>$(MediaSfuUnityClientDir)\Runtime\MediaSfuNativePluginWebRtcEngine.cs</MediaSfuEngineSource>
-    <!-- Device choice and the bridge's self-view frames need an SDK with those calls (client SDK branch
-         feat/godot-friendly or later). Without them the add-on builds as before: default devices, CameraServer self view. -->
+    <!-- Device choice and the bridge's self-view frames need an SDK with those calls (client SDK
+         0.1.0-preview.3 or later). Without them the add-on builds as before: default devices, CameraServer self view. -->
     <MediaSfuDeviceOps Condition="'$(MediaSfuDeviceOps)' == '' And Exists('$(MediaSfuEngineSource)')">$([System.IO.File]::ReadAllText('$(MediaSfuEngineSource)').Contains('MediaSfuUnityCopyLocalVideoFrame'))</MediaSfuDeviceOps>
     <DefineConstants Condition="'$(MediaSfuDeviceOps)' == 'True' Or '$(MediaSfuDeviceOps)' == 'true'">$(DefineConstants);MEDIASFU_DEVICE_OPS</DefineConstants>
   </PropertyGroup>

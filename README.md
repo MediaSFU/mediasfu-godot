@@ -9,6 +9,48 @@ This is a Godot 4 (.NET) add-on for MediaSFU video and audio calls. It also incl
 
 The add-on runs the MediaSFU Unity SDK unchanged under Godot's .NET runtime. It also uses the SDK's native WebRTC bridge, `MediaSFUNativeBridge`.
 
+## Sign language in every conversation
+
+<a href="https://mediasfu.com/sign-language"><img align="right" width="220" src="https://mediasfu.com/images/usecases/sign-assist-signer-560.webp" alt="A woman signs hello to her camera"></a>
+
+Deaf and hearing people meet in the same room, each in their own language.
+
+- **Speech becomes signing.** A 3D avatar signs what people say, in American (ASL) or British Sign Language (BSL).
+- **Signing becomes captions and a voice (beta).** Someone signs ASL to an ordinary camera, one sign at a time for now. Everyone reads it, and can hear it, in English or over 90 other languages.
+- **One field on your server.** Your players' room doesn't change. The avatar arrives as one more person with video, the captions as a stream your server can read.
+
+```js
+// On your server, with your account's API key
+import { randomUUID } from 'node:crypto';
+
+const response = await fetch('https://mediasfu.com/v1/rooms/', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    Authorization: `Bearer ${process.env.MEDIASFU_API_USERNAME}:${process.env.MEDIASFU_API_KEY}`,
+    'Idempotency-Key': randomUUID(),
+  },
+  body: JSON.stringify({
+    action: 'create', userName: 'dana', duration: 60, capacity: 10, eventType: 'conference',
+    signAssist: {
+      signers: ['dana'],
+      avatar: true,
+      voice: true, // also speak what is signed
+      outputLanguage: 'es', // captions and voice from signing; English when left out
+    },
+  }),
+});
+const room = await response.json(); // room.signAssist.state is "joining" or "joined"
+```
+
+`signers` are the user names whose signing is read. For BSL, use `signLanguage: 'bfi'` with `signers: []`: the avatar signs
+what is said.
+
+In meetings from $0.06 a minute for the avatar alone. This example, with one person signing, the avatar and the voice, is
+$0.25 a minute. On any paid plan, and we turn it on for your account when you ask. [All prices](https://mediasfu.com/docs/usage/sign-assist-pricing/)
+
+**[See it](https://mediasfu.com/sign-language)** · **[API](https://mediasfu.com/sign-language-api)** · **[Guide](https://mediasfu.com/docs/usage/sign-assist/)** · **[Request access](https://mediasfu.com/support)**
+
 | | |
 |---|---|
 | Godot | 4.7 .NET (tested with 4.7.2 stable, mono build) |
@@ -36,7 +78,14 @@ tools/                            scripted staging proofs (two Godot players, Go
 
 ## Setup
 
-1. **Check out the SDK sources next to this repo.** By default the add-on looks for:
+1. **Check out the SDK sources.** The add-on builds them into your game:
+
+   ```
+   git clone --branch 0.1.0-preview.4 https://github.com/MediaSFU/mediasfu-unity-sdk.git ../Projecte/mediasfu-unity-sdk
+   git clone --branch 0.1.0-preview.3 https://github.com/MediaSFU/mediasfu-mediasoup-client-unity.git ../Projecte/mediasfu-mediasoup-client-unity
+   ```
+
+   By default the add-on looks for:
    - `../Projecte/mediasfu-unity-sdk` (`MediaSFU.Unity.Runtime`)
    - `../Projecte/mediasfu-mediasoup-client-unity` (`MediaSFU.MediasoupClientUnity.Runtime`)
 
@@ -55,9 +104,12 @@ tools/                            scripted staging proofs (two Godot players, Go
 4. **Add a `MediaSfuRoom` node** and connect its signals. The node works from C# and from GDScript:
 
    ```gdscript
+   # The scene: a Control with a MediaSfuRoom node and a GridContainer named Grid.
    @onready var room = $MediaSfuRoom
 
    func _ready():
+       room.BaseUrl = "https://your-backend.example"   # adds your API key, see Credentials
+       room.DisplayName = "player1"                    # 2 to 10 letters or digits
        room.Joined.connect(func(name, me): print("in ", name))
        room.RemoteVideoAdded.connect(_on_video)
        room.Failed.connect(func(op, msg): push_error(op + ": " + msg))
@@ -73,7 +125,9 @@ tools/                            scripted staging proofs (two Godot players, Go
 
 `MediaSfuRoom.BaseUrl` should point at **your own backend.** The backend adds your MediaSFU API user name and key and forwards the call. Then the game ships no secret, and `ApiUserName` and `ApiKey` stay empty.
 
-Setting `ApiUserName` and `ApiKey` on the node is only for local tests: anything in an exported game can be read by its players.
+Setting `ApiUserName` and `ApiKey` on the node is only for local tests: anything in an exported game can be read by its players. In the sample, select the `Room` node in `sample/Main.tscn` to set them.
+
+A backend that does this in a few lines: [secure backend guide](https://mediasfu.com/docs/usage/secure-backend-proxy/).
 
 ## The node
 
@@ -213,7 +267,7 @@ godot --path . -- --mediasfu-base-url=http://127.0.0.1:18797 --mediasfu-create -
 
 ## Limitations
 
-- **Device choice needs the Windows bridge and client SDK in this repo** (client SDK branch `feat/godot-friendly` or later). With an older SDK the add-on builds without it, and the bridge uses the first camera and Windows' default communications microphone and speaker. Device ops refuse while `AudioSource` is `TestTone`.
+- **Device choice needs the Windows bridge and client SDK in this repo** (client SDK `0.1.0-preview.3` or later). With an older SDK the add-on builds without it, and the bridge uses the first camera and Windows' default communications microphone and speaker. Device ops refuse while `AudioSource` is `TestTone`.
 - **The bridge sends VP8, VP9 or H264, VP8 first.** The Windows bridge decodes H264 with Media Foundation. The add-on sends VP8 unless you set `PreferredSendVideoCodec`; sending H264 from Godot is untested.
 - **Remote audio plays straight to the system output,** not through Godot's audio buses, so it cannot be positioned in 3D.
 - **Self view from the bridge on Windows only.** Other bridges have no local frames yet; there the self view and the sent video are separate captures of the camera.

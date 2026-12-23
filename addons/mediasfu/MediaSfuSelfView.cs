@@ -6,7 +6,7 @@ namespace MediaSFU.Godot
 {
     /// <summary>
     /// Shows the local camera through Godot's <see cref="CameraServer"/>, mirrored like a video call self-view.
-    /// The bridge has no local-frame operation, so this opens the camera a second time through the OS (Windows shares
+    /// On Windows prefer <c>MediaSfuRoom.LocalVideoAdded</c>, the picture that is really sent. This one opens the camera a second time through the OS (Windows shares
     /// a camera between readers). Which camera the bridge sends is not reported by the bridge: on Windows it is capture
     /// device 0. Set <see cref="CameraName"/> to show that camera when it isn't Godot's first feed.
     /// <para>Godot 4.7.2 on Windows listed no camera feeds in testing; there this emits <see cref="FeedUnavailable"/>
