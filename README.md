@@ -9,6 +9,19 @@ This is a Godot 4 (.NET) add-on for MediaSFU video and audio calls. It also incl
 
 The add-on runs the MediaSFU Unity SDK unchanged under Godot's .NET runtime. It also uses the SDK's native WebRTC bridge, `MediaSFUNativeBridge`.
 
+## What people get with MediaSFU
+
+One room for people who otherwise couldn't talk to each other:
+
+- **[Sign language](https://mediasfu.com/sign-language).** A 3D avatar signs what people say, in American or British Sign Language. Signing in ASL becomes captions and a voice (beta).
+- **[Live translation](https://mediasfu.com/live-translation-api).** Everyone speaks their own language and hears the others in theirs, with live captions, in 50+ languages. It's built into our web, mobile and desktop SDKs.
+- **[AI agents by web and phone](https://mediasfu.com/ai-agents).** They hold a real conversation. You read along live, and a person can take over mid-call.
+- **[Widgets](https://mediasfu.com/widgets/).** Calls and AI agents to embed in your website.
+
+**Already meeting in Zoom, Teams or Google Meet?** [Meeting Assist](https://mediasfu.com/meeting-assist) adds live translation, captions and AI notes to the call you are in, with the Chrome extension or the MediaSFU app on Windows, Mac, Linux, iPhone and Android. Nobody else in the call installs anything. It's a separate MediaSFU product.
+
+**New here?** [Set it up](#setup) · [All SDKs](https://mediasfu.com/docs/sdks/) · [Recipes to copy](https://mediasfu.com/docs/usage/copy-paste-recipes/)
+
 ## Sign language in every conversation
 
 <a href="https://mediasfu.com/sign-language"><img align="right" width="220" src="https://mediasfu.com/images/usecases/sign-assist-signer-560.webp" alt="A woman signs hello to her camera"></a>
