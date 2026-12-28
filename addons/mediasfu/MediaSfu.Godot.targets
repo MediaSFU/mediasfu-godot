@@ -1,15 +1,17 @@
-<!-- Import this from your game's .csproj, after the Sdk line:
+<!-- Your game's .csproj needs this one line (enabling the plugin adds it for you):
        <Import Project="addons/mediasfu/MediaSfu.Godot.targets" />
-     It adds the two MediaSFU SDK assemblies (built from source by lib/), keeps lib/ out of the game assembly, and
-     copies the native bridge next to the game assemblies, which is where an exported game loads it from (data_*). -->
+     It adds the two MediaSFU SDK assemblies, keeps lib/ out of the game assembly, and copies the native bridge next to
+     the game assemblies, which is where an exported game loads it from (data_*). -->
 <Project>
   <PropertyGroup>
     <MediaSfuAddonDir>$(MSBuildThisFileDirectory)</MediaSfuAddonDir>
-    <!-- Same default as lib/Directory.Build.props; override it the same way. -->
-    <MediaSfuUnityClientDir Condition="'$(MediaSfuUnityClientDir)' == ''">$(MSBuildThisFileDirectory)..\..\..\Projecte\mediasfu-mediasoup-client-unity</MediaSfuUnityClientDir>
+    <!-- The assemblies in lib/ are used as they are. To build them from the SDK sources instead, set both
+         MediaSfuUnitySdkDir and MediaSfuUnityClientDir (see the README, "Build the SDK assemblies yourself"). -->
+    <MediaSfuFromSource Condition="'$(MediaSfuUnitySdkDir)' != '' And '$(MediaSfuUnityClientDir)' != ''">true</MediaSfuFromSource>
+    <!-- Device choice and the bridge's self-view frames need client SDK 0.1.0-preview.3 or later. The assemblies in
+         lib/ have them. Older sources still build, with default devices and the CameraServer self view. -->
     <MediaSfuEngineSource>$(MediaSfuUnityClientDir)\Runtime\MediaSfuNativePluginWebRtcEngine.cs</MediaSfuEngineSource>
-    <!-- Device choice and the bridge's self-view frames need an SDK with those calls (client SDK
-         0.1.0-preview.3 or later). Without them the add-on builds as before: default devices, CameraServer self view. -->
+    <MediaSfuDeviceOps Condition="'$(MediaSfuDeviceOps)' == '' And '$(MediaSfuFromSource)' != 'true'">true</MediaSfuDeviceOps>
     <MediaSfuDeviceOps Condition="'$(MediaSfuDeviceOps)' == '' And Exists('$(MediaSfuEngineSource)')">$([System.IO.File]::ReadAllText('$(MediaSfuEngineSource)').Contains('MediaSfuUnityCopyLocalVideoFrame'))</MediaSfuDeviceOps>
     <DefineConstants Condition="'$(MediaSfuDeviceOps)' == 'True' Or '$(MediaSfuDeviceOps)' == 'true'">$(DefineConstants);MEDIASFU_DEVICE_OPS</DefineConstants>
   </PropertyGroup>
@@ -18,6 +20,17 @@
     <!-- lib/ holds the SDK build projects; their obj/ folders contain generated .cs files. -->
     <Compile Remove="$(MediaSfuAddonDir)lib/**" />
     <None Remove="$(MediaSfuAddonDir)lib/**" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(MediaSfuFromSource)' != 'true'">
+    <Reference Include="MediaSFU.Unity.Runtime" HintPath="$(MediaSfuAddonDir)lib/netstandard2.1/MediaSFU.Unity.Runtime.dll" />
+    <Reference Include="MediaSFU.MediasoupClientUnity.Runtime" HintPath="$(MediaSfuAddonDir)lib/netstandard2.1/MediaSFU.MediasoupClientUnity.Runtime.dll" />
+    <!-- The SDK's JSON library, unless your game already references it. -->
+    <_MediaSfuJson Include="Newtonsoft.Json" Exclude="@(PackageReference)" />
+    <PackageReference Include="@(_MediaSfuJson)" Version="13.0.3" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(MediaSfuFromSource)' == 'true'">
     <ProjectReference Include="$(MediaSfuAddonDir)lib/MediaSFU.Unity.Runtime/MediaSFU.Unity.Runtime.csproj" />
   </ItemGroup>
 

@@ -34,7 +34,7 @@ namespace MediaSFU.Godot
             /// <summary>The default microphone; remote audio plays on the default speakers.</summary>
             Microphone,
 
-            /// <summary>A generated test signal. This also replaces the speaker output with a silent sink.</summary>
+            /// <summary>Generated test audio that you will not hear. This also replaces the speaker output with a silent sink.</summary>
             TestTone,
         }
 
@@ -99,8 +99,9 @@ namespace MediaSFU.Godot
         /// <summary>Minutes for rooms this node creates.</summary>
         [Export] public int CreateDurationMinutes { get; set; } = 30;
 
-        /// <summary>Capacity for rooms this node creates.</summary>
-        [Export] public int CreateCapacity { get; set; } = 10;
+        /// <summary>People for rooms this node creates, up to 5. For more, let your backend create the room with its own
+        /// capacity and supportSIP: false, as sample/backend/server.mjs does.</summary>
+        [Export] public int CreateCapacity { get; set; } = 5;
 
         private readonly Dictionary<string, RemoteVideo> _videos = new Dictionary<string, RemoteVideo>();
         private readonly Dictionary<string, string> _audio = new Dictionary<string, string>();

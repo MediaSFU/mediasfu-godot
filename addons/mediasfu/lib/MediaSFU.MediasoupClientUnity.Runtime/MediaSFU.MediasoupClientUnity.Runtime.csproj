@@ -4,6 +4,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <AssemblyName>MediaSFU.MediasoupClientUnity.Runtime</AssemblyName>
+    <Version>0.1.0-preview.3</Version>
     <!-- Set by an iOS build (static bridge linked into the app): DllImport then uses "__Internal". -->
     <DefineConstants Condition="'$(MediaSfuStaticBridge)' == 'true'">$(DefineConstants);MEDIASFU_STATIC_BRIDGE</DefineConstants>
   </PropertyGroup>
@@ -13,6 +14,6 @@
   </ItemGroup>
   <Target Name="MediaSfuCheckClientSources" BeforeTargets="CoreCompile">
     <Error Condition="!Exists('$(MediaSfuUnityClientDir)\Runtime')"
-           Text="MediaSFU: mediasoup client sources not found at $(MediaSfuUnityClientDir). Set MediaSfuUnityClientDir (see lib/Directory.Build.props)." />
+           Text="MediaSFU: mediasoup client sources not found at '$(MediaSfuUnityClientDir)'. Set MediaSfuUnityClientDir (see lib/Directory.Build.props)." />
   </Target>
 </Project>

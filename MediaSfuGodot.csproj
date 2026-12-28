@@ -6,12 +6,6 @@
     <Nullable>disable</Nullable>
   </PropertyGroup>
 
-  <ItemGroup>
-    <!-- Test tooling (Node scripts, the audio probe) is not part of the game. -->
-    <Compile Remove="tools/**;evidence/**" />
-    <None Remove="tools/**;evidence/**" />
-  </ItemGroup>
-
   <!-- The MediaSFU add-on: SDK assemblies and the native bridge. -->
   <Import Project="addons/mediasfu/MediaSfu.Godot.targets" />
 </Project>

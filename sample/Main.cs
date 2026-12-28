@@ -328,7 +328,7 @@ namespace MediaSfuGodotSample
 
             var form = new HBoxContainer();
             root.AddChild(form);
-            _baseUrl = new LineEdit { PlaceholderText = "Your backend URL", CustomMinimumSize = new Vector2(260, 0) };
+            _baseUrl = new LineEdit { PlaceholderText = "Your backend URL", Text = "http://127.0.0.1:8080", CustomMinimumSize = new Vector2(260, 0) };
             _roomName = new LineEdit { PlaceholderText = "Room name", CustomMinimumSize = new Vector2(160, 0) };
             _name = new LineEdit { PlaceholderText = "Your name", Text = "player1", CustomMinimumSize = new Vector2(140, 0) };
             _create = new Button { Text = "Create room" };

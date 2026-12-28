@@ -1,11 +1,8 @@
-<!-- Where the Unity SDK sources live. The two assemblies below compile them in place, unchanged.
-     Override on the command line or in the environment, for example:
-       dotnet build -p:MediaSfuUnitySdkDir=D:\src\mediasfu-unity-sdk -p:MediaSfuUnityClientDir=D:\src\mediasfu-mediasoup-client-unity
-     The defaults expect the SDK repos in ..\Projecte\ next to this repo's folder. -->
+<!-- Builds the two SDK assemblies in netstandard2.1/ from the MediaSFU Unity SDK sources, unchanged. You need this only
+     to rebuild them; see the README, "Build the SDK assemblies yourself". Both folders must be given:
+       -p:MediaSfuUnitySdkDir=<mediasfu-unity-sdk> -p:MediaSfuUnityClientDir=<mediasfu-mediasoup-client-unity> -->
 <Project>
   <PropertyGroup>
-    <MediaSfuUnitySdkDir Condition="'$(MediaSfuUnitySdkDir)' == ''">$(MSBuildThisFileDirectory)..\..\..\..\Projecte\mediasfu-unity-sdk</MediaSfuUnitySdkDir>
-    <MediaSfuUnityClientDir Condition="'$(MediaSfuUnityClientDir)' == ''">$(MSBuildThisFileDirectory)..\..\..\..\Projecte\mediasfu-mediasoup-client-unity</MediaSfuUnityClientDir>
     <!-- Unity's scripting profile: the sources must keep building for Unity, so build them the same way here. -->
     <TargetFramework>netstandard2.1</TargetFramework>
     <LangVersion>9.0</LangVersion>
@@ -14,5 +11,10 @@
     <NoWarn>$(NoWarn);CS0414;CS0649;CS0169</NoWarn>
     <!-- Godot builds (dotnet build / publish) pass a RuntimeIdentifier; these libraries are platform-neutral. -->
     <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <!-- Release builds are the ones shipped in netstandard2.1/: the same bytes from any folder, no local paths inside. -->
+    <Deterministic>true</Deterministic>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <PathMap Condition="'$(Configuration)' == 'Release'">$(MediaSfuUnitySdkDir)=/sdk,$(MediaSfuUnityClientDir)=/client,$(MSBuildThisFileDirectory)=/lib/</PathMap>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   </PropertyGroup>
 </Project>
