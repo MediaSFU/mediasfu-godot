@@ -286,10 +286,11 @@ godot --path . -- --mediasfu-base-url=http://127.0.0.1:8080 --mediasfu-create --
 
 ## Build the SDK assemblies yourself
 
-`addons/mediasfu/lib/netstandard2.1/` holds two assemblies, built unchanged from the public sources: [mediasfu-unity-sdk](https://github.com/MediaSFU/mediasfu-unity-sdk) `0.1.0-preview.4` and [mediasfu-mediasoup-client-unity](https://github.com/MediaSFU/mediasfu-mediasoup-client-unity) `0.1.0-preview.3`. To build them from source, clone both anywhere and give their full paths:
+`addons/mediasfu/lib/netstandard2.1/` holds two assemblies, built unchanged from the public sources: [mediasfu-unity-sdk](https://github.com/MediaSFU/mediasfu-unity-sdk) at commit `768bf6b` and [mediasfu-mediasoup-client-unity](https://github.com/MediaSFU/mediasfu-mediasoup-client-unity) `0.1.0-preview.3`. To build them from source, clone both anywhere and give their full paths:
 
 ```
-git clone --branch 0.1.0-preview.4 https://github.com/MediaSFU/mediasfu-unity-sdk.git C:/src/mediasfu-unity-sdk
+git clone https://github.com/MediaSFU/mediasfu-unity-sdk.git C:/src/mediasfu-unity-sdk
+git -C C:/src/mediasfu-unity-sdk checkout 768bf6b756709c6dda85b19591a58f5d290588b5
 git clone --branch 0.1.0-preview.3 https://github.com/MediaSFU/mediasfu-mediasoup-client-unity.git C:/src/mediasfu-mediasoup-client-unity
 dotnet build addons/mediasfu/lib/MediaSFU.Unity.Runtime -c Release -p:MediaSfuUnitySdkDir=C:/src/mediasfu-unity-sdk -p:MediaSfuUnityClientDir=C:/src/mediasfu-mediasoup-client-unity
 ```
