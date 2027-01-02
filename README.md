@@ -135,14 +135,19 @@ You need Windows, [Godot 4.7, the .NET version](https://godotengine.org/download
        room.DisplayName = "player1"                    # 2 to 10 letters or digits
        room.Joined.connect(func(room_name, me): print("in ", room_name))
        room.RemoteVideoAdded.connect(_on_video)
+       room.RemoteVideoRemoved.connect(_on_video_removed)
        room.Failed.connect(func(op, msg): push_error(op + ": " + msg))
        room.JoinRoom("s1234567")   # or room.CreateRoom()
 
    func _on_video(producer_id, who, texture):
        var tile = MediaSfuVideoRect.new()   # sets the BGRA material for you
+       tile.name = producer_id
        tile.texture = texture
        tile.custom_minimum_size = Vector2(320, 180)
        $Grid.add_child(tile)
+
+   func _on_video_removed(producer_id):   # their camera is off, or they left
+       $Grid.get_node(producer_id).queue_free()
    ```
 
 ### Credentials
@@ -182,7 +187,7 @@ All signals fire on the main thread.
 - `JoinRoom(name)`
 - `Leave()`
 - `SetMicrophone(on)`
-- `SetCamera(on)`
+- `SetCamera(on)`: off clears your picture for everybody, on brings it back
 - `GetRemoteStatsJson(producer_id)`
 - `GetDevicesJson()`: cameras, microphones and speakers, with the current choice
 - `SetMicrophoneDevice(name)`, `SetSpeakerDevice(name)`, `SetCameraDevice(name)`: switch now, live media included
